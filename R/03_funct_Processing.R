@@ -343,17 +343,45 @@ orderBy <- function(data, category) {
   }
 }
 
-#calculating quarterly, average household net worth 
-
-dfa_levels_detail$Avg_Net_Worth <- (dfa_levels_detail$Net.worth * 1000000) / dfa_levels_detail$Household.count
-
-dfa_education_detail$Avg_Net_Worth <- (dfa_education_detail$Net.worth * 1000000) / dfa_education_detail$Household.count
 
 
-# calculating annual average household income
 
-dfa_levels_detail$Year <- as.numeric(substr(dfa_levels_detail$Date, 1, 4))
+# functions to calculate racial wealth ratios 
 
-dfa_race_filtered <- subset(dfa_levels_detail, Year >= 1990 & Year <= 2025)
-
-annual_race_networth <- aggregate(Avg_Net_Worth ~ Year + Category, data = dfa_race_filtered, FUN = mean)
+calculateRatio <- function(data, numerator_race, denominator_race) {
+  numerator <- subset(data, Category == numerator_race)          ##defining the numerator and denominator 
+  denominator <- subset(data, Category == denominator_race)
+  
+  numerator <- numerator[, c("Year", "Avg_Net_Worth")]           ## only keeping necessary columns 
+  denominator <- denominator[, c("Year", "Avg_Net_Worth")]
+  
+  names(numerator)[2] <- "Numerator"                             ## renaming
+  names(denominator)[2] <- "Denominator"
+  
+  ratio_data <- merge(numerator, denominator, by = "Year")       ## combimng the two grops by year 
+  
+  ratio_data$Ratio <- ratio_data$Numerator / ratio_data$Denominator   ## caculating the ratio 
+  
+  ratio_data$Group <- paste(numerator_race, denominator_race, sep = "/")
+  
+  return(ratio_data)
+}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
