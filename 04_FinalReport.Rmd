@@ -52,19 +52,19 @@ they need for themselves and, if in families, their children.
 
 ## Executive Summary
 
--   The project examines differences in household wealth and other
-    financial measure across racial groups in the United States
+- The project examines differences in household wealth and other
+  financial measure across racial groups in the United States
 
--   SCF and DFA data provide complementary information about household
-    finances and distribution of wealth across demographic groups
+- SCF and DFA data provide complementary information about household
+  finances and distribution of wealth across demographic groups
 
--   Prelimnary Visualizations compare net wroth, income, assets,
-    retirement account values, liabilities and debt across racial groups
-    and educational attainment levels
+- Prelimnary Visualizations compare net wroth, income, assets,
+  retirement account values, liabilities and debt across racial groups
+  and educational attainment levels
 
--   Further analysis is required to determine which factors may
-    contribute to observed wealth differences and weather education can
-    help explain the racial wealth gap
+- Further analysis is required to determine which factors may contribute
+  to observed wealth differences and weather education can help explain
+  the racial wealth gap
 
 ## Data
 
@@ -104,18 +104,18 @@ to examine changes over time.
 Figure 1 : In the boxplot, we could see that throughout the years
 analyzed, white people earned more than any other race.
 
-![](images/Screenshot 2026-11-06 at 17.14.58.png){width="70%"}
+![](images/Screenshot%202026-11-06%20at%2017.14.58.png){width="70%"}
 
 Figure 2: This figure compares net worth across racial groups over time.
 It allows us to observe differences in wealth accumulation and how the
 racial wealth gap changes over the years.
 
-## ![This figure compares net worth across racial groups over time. It allows us to observe differences in wealth accumulation and how the racial wealth gap changes over the years.](images/Screenshot 2026-11-06 at 18.02.52-01.png){width="70%"}
+## ![This figure compares net worth across racial groups over time. It allows us to observe differences in wealth accumulation and how the racial wealth gap changes over the years.](images/Screenshot%202026-11-06%20at%2018.02.52-01.png){width="70%"}
 
 Figure 3: Describe the differences in net worth distributions across
 racial groups based on your boxplot.
 
-![](images/Screenshot 2026-11-06 at 18.03.13-01.png){width="70%"}
+![](images/Screenshot%202026-11-06%20at%2018.03.13-01.png){width="70%"}
 
 \
 Figure 4: This figure compares net worth across different educational
@@ -123,32 +123,32 @@ attainment levels over time. It helps identify whether individuals in
 higher education groups tend to have greater net worth and how these
 differences change over the years.
 
-![](images/Screenshot 2026-11-06 at 18.06.09-01.png){width="70%"}
+![](images/Screenshot%202026-11-06%20at%2018.06.09-01.png){width="70%"}
 
 Figure 5: This boxplot compares the distribution of net worth across
 educational attainment levels. It highlights differences in the median
 net worth, variability, and potential outliers among the education
 groups.
 
-![](images/Screenshot 2026-11-06 at 18.06.37.png){width="70%"}
+![](images/Screenshot%202026-11-06%20at%2018.06.37.png){width="70%"}
 
 ## Analysis
 
--   For the data visualization, we plan to compare the data more clearly
-    using different types of graphs, such as a histogram or linear
-    plots. We plan to use different values to measure wealth and compare
-    them between races. we also plan on comparing specific years to each
-    other to inspect the wealth gap closer. For the second part of the
-    project, once the data has been processed and cleaned, we will
-    include graphs of educational levels between race categories. As
-    well as use graphs to view current accessibility of higher education
-    to assist in determining future decisions.
+- For the data visualization, we plan to compare the data more clearly
+  using different types of graphs, such as a histogram or linear plots.
+  We plan to use different values to measure wealth and compare them
+  between races. we also plan on comparing specific years to each other
+  to inspect the wealth gap closer. For the second part of the project,
+  once the data has been processed and cleaned, we will include graphs
+  of educational levels between race categories. As well as use graphs
+  to view current accessibility of higher education to assist in
+  determining future decisions.
 
--   As of now, the data processing functions can use work. For the most
-    part they function under strict conditions, but are working to
-    loosening those restrictions to then be able to work with our given
-    datasets freely. More data is required to come to an accurate
-    conclusion of our research question.
+- As of now, the data processing functions can use work. For the most
+  part they function under strict conditions, but are working to
+  loosening those restrictions to then be able to work with our given
+  datasets freely. More data is required to come to an accurate
+  conclusion of our research question.
 
 We plan to calculate descriptive statistics, compare wealth trends
 across racial groups and examine differences in financial measure across
