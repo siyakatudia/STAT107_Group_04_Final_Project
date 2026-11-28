@@ -91,6 +91,8 @@ title(main = "Net Worth vs Race (1989-2025)", xlab = "Race", ylab = "Net Worth (
 
 By comparing the Net Worth of both data sets, we can gather evidence to further support the claim that there is a racial wealth gap. The SCF data set (Survey of Consumer Finances) and the DFA data set (Distributional Financial Accounts) both show that overall, people who identified as White have a higher net worth than every other race.
 
+The plots below are of aggregated households, with networth in trillions of dollars
+
 ## Education by Race:
 
 ```{r}
@@ -192,3 +194,22 @@ liabilities_education <- bind_rows(`No High School Diploma` = prepare_plot_data(
 
 plot_group_trend(liabilities_education, "Liabilities Over Time by Education Level", "Liabilities", "Education Level")
 ```
+
+## Annual Average House hold net worth by race 
+
+```{r}
+race_plot_data <- prepare_plot_data(annual_race_networth)
+race_networth_plot <- plot_group_trend(race_plot_data, "Avergae Household Net Worth by Race", "Avergae Household Net Worth ($)", "Race")
+race_networth_plot
+```
+
+White Households have the highest average household net wroth
+
+The difference
+
+```{r}
+race_networth_boxplot <- plot_group_boxplot(race_plot_data, "Distribution of Average Household Net Worth by Race", "Avergae Household Net Worth ($)", "Race" )
+race_networth_boxplot
+```
+
+These annual values are averages of quarterly per household estimates, these are group-level estimates, not actual real, individual households, and hence the box plot shows how average house hold net worth estimates vary over time for each racial group rather than the distribution of wealth among individula households
