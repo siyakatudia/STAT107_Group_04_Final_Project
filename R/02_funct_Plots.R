@@ -5,6 +5,8 @@ prepare_plot_data <- function(data) {
   if ("Category" %in% names(data)) {
     group <- data$Category
     value <- data$x
+    
+    if ("Avg_Net_Worth" %in% names(data))
   } else if ("Race" %in% names(data)){
     group <- data$Race
     if ("Liabilities" %in% names(data)) {

@@ -1,5 +1,5 @@
 #Load datasets to be used here:
-dfa_levels <- read.csv("Data/Raw/DFA/dfa-race-levels.csv")
+dfa_levels <- read.csv("Data/Raw/DFA/dfa-race-levels.csv") # annual avg of quaterly 
 dfa_levels_detail <- read.csv("Data/Raw/DFA/dfa-race-levels-detail.csv")
 scf_mean <- read.csv("Data/Raw/SCF/interactive_bulletin_charts_racecl4_mean.csv")
 dfa_education_detail <- read.csv("Data/Raw/DFA/dfa-education-levels-detail.csv") 
@@ -11,7 +11,7 @@ scf_education_mean <- read.csv("Data/Raw/SCF/interactive_bulletin_charts_edcl_me
 renameColumn <- function(dataset, nameOfCol, toRenameVec) {
   if (all(nameOfCol %in% names(dataset)) && (length(nameOfCol) == length(toRenameVec))) {
     names(dataset)[match(nameOfCol, names(dataset))] <- toRenameVec
-    
+    2
     return(dataset)
   } else {
     stop("Input valid column name and identical length to replace.")
@@ -343,7 +343,17 @@ orderBy <- function(data, category) {
   }
 }
 
+#calculating quarterly, average household net worth 
+
+dfa_levels_detail$Avg_Net_Worth <- (dfa_levels_detail$Net.worth * 1000000) / dfa_levels_detail$Household.count
+
+dfa_education_detail$Avg_Net_Worth <- (dfa_education_detail$Net.worth * 1000000) / dfa_education_detail$Household.count
 
 
+# calculating annual average household income
 
+dfa_levels_detail$Year <- as.numeric(substr(dfa_levels_detail$Date, 1, 4))
 
+dfa_race_filtered <- subset(dfa_levels_detail, Year >= 1990 & Year <= 2025)
+
+annual_race_networth <- aggregate(Avg_Net_Worth ~ Year + Category, data = dfa_race_filtered, FUN = mean)

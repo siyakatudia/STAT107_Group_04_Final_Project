@@ -104,18 +104,18 @@ to examine changes over time.
 Figure 1 : In the boxplot, we could see that throughout the years
 analyzed, white people earned more than any other race.
 
-![](images/Screenshot 2026-11-06 at 17.14.58.png){width="70%"}
+![](images/Screenshot%202026-11-06%20at%2017.14.58.png){width="70%"}
 
 Figure 2: This figure compares net worth across racial groups over time.
 It allows us to observe differences in wealth accumulation and how the
 racial wealth gap changes over the years.
 
-## ![This figure compares net worth across racial groups over time. It allows us to observe differences in wealth accumulation and how the racial wealth gap changes over the years.](images/Screenshot 2026-11-06 at 18.02.52-01.png){width="70%"}
+## ![This figure compares net worth across racial groups over time. It allows us to observe differences in wealth accumulation and how the racial wealth gap changes over the years.](images/Screenshot%202026-11-06%20at%2018.02.52-01.png){width="70%"}
 
 Figure 3: Describe the differences in net worth distributions across
 racial groups based on your boxplot.
 
-![](images/Screenshot 2026-11-06 at 18.03.13-01.png){width="70%"}
+![](images/Screenshot%202026-11-06%20at%2018.03.13-01.png){width="70%"}
 
 \
 Figure 4: This figure compares net worth across different educational
@@ -123,14 +123,14 @@ attainment levels over time. It helps identify whether individuals in
 higher education groups tend to have greater net worth and how these
 differences change over the years.
 
-![](images/Screenshot 2026-11-06 at 18.06.09-01.png){width="70%"}
+![](images/Screenshot%202026-11-06%20at%2018.06.09-01.png){width="70%"}
 
 Figure 5: This boxplot compares the distribution of net worth across
 educational attainment levels. It highlights differences in the median
 net worth, variability, and potential outliers among the education
 groups.
 
-![](images/Screenshot 2026-11-06 at 18.06.37.png){width="70%"}
+![](images/Screenshot%202026-11-06%20at%2018.06.37.png){width="70%"}
 
 ## Analysis
 
