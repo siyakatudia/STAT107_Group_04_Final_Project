@@ -238,3 +238,42 @@ The White/Other ratio is relatively lower compare to the other two, between 1.4-
 ratio_plots <- plot_group_trend(all_ratios, "Relative Racial Wealth Gap Over Time", "Wealth Ratio", "Racial Comparison ")
 ratio_plots
 ```
+
+
+
+
+## Linear Modeling:
+
+The following graphs show the linear trends of each of the race ratios. 
+
+```{r} 
+# Viewing the Ratio of Net Worth between White and Black Households:
+
+white_black_linear_model <- linear_graph(white_black_ratio, 
+                                         white_black_ratio$Ratio, 
+                                         white_black_ratio$Year, 
+                                         "White/Black Net Worth Ratio Over Time", 
+                                         "orange", "Net Worth (White/Black)")
+
+summary(white_black_linear_model)
+```
+  
+```{r} 
+# Viewing the Ratio of Net Worth between White and Hispanic Households:
+white_hispanic_linear_model <- linear_graph(white_hispanic_ratio, 
+                                            white_hispanic_ratio$Ratio, 
+                                            white_hispanic_ratio$Year, 
+                                            "White/Hispanic Net Worth Ratio Over Time", 
+                                            "green", "Net Worth (White/Hispanic)")
+summary(white_hispanic_linear_model)
+```
+
+```{r}
+#Viewing the Ratio of Net Worth between White and Other Households:
+white_other_linear_model <- linear_graph(white_other_ratio, 
+                                         white_other_ratio$Ratio, 
+                                         white_other_ratio$Year, 
+                                         "White/Other Net Worth Over Time", 
+                                         "blue", "Net Worth (White/Other)")
+summary(white_other_linear_model)
+```
