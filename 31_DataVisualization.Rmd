@@ -91,6 +91,8 @@ title(main = "Net Worth vs Race (1989-2025)", xlab = "Race", ylab = "Net Worth (
 
 By comparing the Net Worth of both data sets, we can gather evidence to further support the claim that there is a racial wealth gap. The SCF data set (Survey of Consumer Finances) and the DFA data set (Distributional Financial Accounts) both show that overall, people who identified as White have a higher net worth than every other race.
 
+The plots below are of aggregated households, with networth in trillions of dollars
+
 ## Education by Race:
 
 ```{r}
@@ -191,4 +193,48 @@ plot_group_trend(financial_assets_education, "Financial Assets Over Time by Educ
 liabilities_education <- bind_rows(`No High School Diploma` = prepare_plot_data(liabNoHsDp), `High School Diploma` = prepare_plot_data(liabHsDp), `Some College` = prepare_plot_data(liabSmCllg), `College Degree` = prepare_plot_data(liabCllgDg), .id = "Education")
 
 plot_group_trend(liabilities_education, "Liabilities Over Time by Education Level", "Liabilities", "Education Level")
+```
+
+### Log Scale Plot 
+
+## Annual Average House hold net worth by race 
+
+```{r}
+race_plot_data <- prepare_plot_data(annual_race_networth)
+race_networth_plot <- plot_group_trend(race_plot_data, "Avergae Household Net Worth by Race", "Avergae Household Net Worth ($)", "Race")
+race_networth_plot
+```
+
+White Households have the highest average household net wroth
+
+The difference
+
+```{r}
+race_networth_boxplot <- plot_group_boxplot(race_plot_data, "Distribution of Average Household Net Worth by Race", "Avergae Household Net Worth ($)", "Race" )
+race_networth_boxplot
+```
+
+These annual values are averages of quarterly per household estimates, these are group-level estimates, not actual real, individual households, and hence the box plot shows how average house hold net worth estimates vary over time for each racial group rather than the distribution of wealth among individula households
+
+## Annual Average House hold net worth by Education level 
+
+```{r}
+edu_plot_data <- prepare_plot_data(annual_edu_networth)
+edu_networth_plot <- plot_group_trend(edu_plot_data, "Avergae Household Net Worth by Education Level", "Avergae Household Net Worth ($)", "Education Level")
+edu_networth_plot
+```
+
+##  
+
+### Ratio plots 
+
+This graph compares average house hold net worth ratios between white households and black, hispanic, and other households from 19190 to 2025
+
+The White/Black ratio seems to be relatively stable from 3.6 to 4.4, while the White/Hispanic ratio fluctuates significantly more, with starting at 4.6, a peak at 6.8 in about 2013
+
+The White/Other ratio is relatively lower compare to the other two, between 1.4-2.1
+
+```{r}
+ratio_plots <- plot_group_trend(all_ratios, "Relative Racial Wealth Gap Over Time", "Wealth Ratio", "Racial Comparison ")
+ratio_plots
 ```

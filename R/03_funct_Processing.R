@@ -1,5 +1,5 @@
 #Load datasets to be used here:
-dfa_levels <- read.csv("Data/Raw/DFA/dfa-race-levels.csv")
+dfa_levels <- read.csv("Data/Raw/DFA/dfa-race-levels.csv") # annual avg of quaterly 
 dfa_levels_detail <- read.csv("Data/Raw/DFA/dfa-race-levels-detail.csv")
 scf_mean <- read.csv("Data/Raw/SCF/interactive_bulletin_charts_racecl4_mean.csv")
 dfa_education_detail <- read.csv("Data/Raw/DFA/dfa-education-levels-detail.csv") 
@@ -11,7 +11,7 @@ scf_education_mean <- read.csv("Data/Raw/SCF/interactive_bulletin_charts_edcl_me
 renameColumn <- function(dataset, nameOfCol, toRenameVec) {
   if (all(nameOfCol %in% names(dataset)) && (length(nameOfCol) == length(toRenameVec))) {
     names(dataset)[match(nameOfCol, names(dataset))] <- toRenameVec
-    
+    2
     return(dataset)
   } else {
     stop("Input valid column name and identical length to replace.")
@@ -346,4 +346,42 @@ orderBy <- function(data, category) {
 
 
 
+# functions to calculate racial wealth ratios 
 
+calculateRatio <- function(data, numerator_race, denominator_race) {
+  numerator <- subset(data, Category == numerator_race)          ##defining the numerator and denominator 
+  denominator <- subset(data, Category == denominator_race)
+  
+  numerator <- numerator[, c("Year", "Avg_Net_Worth")]           ## only keeping necessary columns 
+  denominator <- denominator[, c("Year", "Avg_Net_Worth")]
+  
+  names(numerator)[2] <- "Numerator"                             ## renaming
+  names(denominator)[2] <- "Denominator"
+  
+  ratio_data <- merge(numerator, denominator, by = "Year")       ## combimng the two grops by year 
+  
+  ratio_data$Ratio <- ratio_data$Numerator / ratio_data$Denominator   ## caculating the ratio 
+  
+  ratio_data$Group <- paste(numerator_race, denominator_race, sep = "/")
+  
+  return(ratio_data)
+}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  

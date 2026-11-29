@@ -5,9 +5,19 @@ prepare_plot_data <- function(data) {
   if ("Category" %in% names(data)) {
     group <- data$Category
     value <- data$x
+    
+    if ("Avg_Net_Worth" %in% names(data)) {
+      value <- data$Avg_Net_Worth
+    } else {
+      value <- data$x
+    }
+    
   } else if ("Race" %in% names(data)){
     group <- data$Race
-    if ("Liabilities" %in% names(data)) {
+    
+    if ("Avg_Net_Worth" %in% names(data)) {
+      value <- data$Avg_Net_Worth
+    } else if ("Liabilities" %in% names(data)) {
       value <- data$Liabilities
     } else {
       value <- data$x
@@ -16,7 +26,9 @@ prepare_plot_data <- function(data) {
   } else if ("Education Level" %in% names(data)) {
     group <- data$`Education Level`
     
-    if ("Net Worth" %in% names(data)) {
+    if ("Avg_Net_Worth" %in% names(data)) {
+      value <- data$Avg_Net_Worth
+    } else if ("Net Worth" %in% names(data)) {
       value <- data$`Net Worth`
       
     } else if ("Retirement Account Value" %in% names(data)) {
