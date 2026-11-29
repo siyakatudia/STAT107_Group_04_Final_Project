@@ -368,9 +368,35 @@ calculateRatio <- function(data, numerator_race, denominator_race) {
 }
   
   
+
+
+# Funtion that creates the linear model graph of ratio_col_name and year_col_name. (The ratio we are observing of the data frame graphed over time)
+# Uses the ratio data frames created in 21_Data_Processing.Rmd
+# Returns model_for_ratio to view the summary
+linear_graph <- function(race_df, ratio_col_name, year_col_name, title, race_color, ylabel){
   
+  model_for_ratio <- lm(ratio_col_name ~ year_col_name, race_df)
   
+  plot(year_col_name, ratio_col_name,
+       pch = 16,
+       col = race_color,
+       main = title,
+       xlab = "Year",
+       ylab = ylabel,
+       ylim = c(min(c(0.8, ratio_col_name), na.rm = TRUE), max(ratio_col_name, na.rm = TRUE) * 1.15))
   
+  abline(model_for_ratio, col = "red", lwd = 2)
+  
+  abline(h = 1, lty = 2, col = "black")
+  
+  legend("bottomright",
+         legend = c("Observed Ratio", "Linear Trend", "Equality Reference (Ratio = 1)"),
+         col = c(race_color, "red", "black"),
+         pch = c(19, NA, NA),
+         lty = c(NA, 1, 2),
+         lwd = c(NA, 2, 1))
+  return(model_for_ratio)
+}
   
   
   
