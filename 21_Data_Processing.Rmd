@@ -129,6 +129,8 @@ liabHsDp <- retrieveEduVsOf5Args("High School Diploma", "Liabilities")
 liabSmCllg <- retrieveEduVsOf5Args("Some College", "Liabilities")
 liabCllgDg <- retrieveEduVsOf5Args("College Degree", "Liabilities")
 
+liabNoHsDp
+
 # Financial Assets between Education Level- Reported Yearly in Quarters since 1989 based on 
 #                                           DFA. Quarters averaged into years. Dropped 1989 and #                                           2026 due to incomplete quarter report. 
 
