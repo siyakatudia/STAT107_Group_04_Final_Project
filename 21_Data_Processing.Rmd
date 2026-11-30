@@ -129,6 +129,8 @@ liabHsDp <- retrieveEduVsOf5Args("High School Diploma", "Liabilities")
 liabSmCllg <- retrieveEduVsOf5Args("Some College", "Liabilities")
 liabCllgDg <- retrieveEduVsOf5Args("College Degree", "Liabilities")
 
+liabNoHsDp
+
 # Financial Assets between Education Level- Reported Yearly in Quarters since 1989 based on 
 #                                           DFA. Quarters averaged into years. Dropped 1989 and #                                           2026 due to incomplete quarter report. 
 
@@ -190,7 +192,7 @@ annual_edu_networth <- aggregate(Avg_Net_Worth ~ Year + Category, data = dfa_edu
 
 ```
 
-### Calling the Ratio functions to calculate ratios 
+### Calling the Ratio functions to calculate ratios
 
 ```{r}
 white_black_ratio <- calculateRatio(annual_race_networth, "White", "Black")
@@ -200,7 +202,7 @@ white_hispanic_ratio <- calculateRatio(annual_race_networth, "White", "Hispanic"
 white_other_ratio <- calculateRatio(annual_race_networth, "White", "Other")
 ```
 
-### Combining the datasets 
+### Combining the datasets
 
 ```{r}
 all_ratios <- rbind(white_black_ratio [, c("Year", "Ratio", "Group")], white_hispanic_ratio[, c("Year", "Ratio", "Group")], white_other_ratio[, c("Year", "Ratio", "Group")])
