@@ -44,7 +44,7 @@ netWorthAvgBlack <- retrieveRaceVsNetworth("Black")
 netWorthAvgWhite <- retrieveRaceVsNetworth("White")
 netWorthAvgOther <- retrieveRaceVsNetworth("Other")
 
-netWorthAvgWhite
+
 
 # Retirement Account Value between Race - Reported every 3 years since 1989 based on SCF.
 rtrmAccValHispanic <- retrieveRaceVsRetrMntAccWorth("Hispanic")
