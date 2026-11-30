@@ -244,7 +244,7 @@ ratio_plots
 
 ## Linear Modeling:
 
-The following graphs show the linear trends of each of the race ratios. 
+The following graphs show the linear models of each of the net worth ratios. 
 
 ```{r} 
 # Viewing the Ratio of Net Worth between White and Black Households:
