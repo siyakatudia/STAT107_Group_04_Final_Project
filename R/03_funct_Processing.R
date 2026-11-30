@@ -343,8 +343,23 @@ orderBy <- function(data, category) {
   }
 }
 
+#calculating quarterly, average household net worth 
+
+dfa_levels_detail$Avg_Net_Worth <- (dfa_levels_detail$Net.worth * 1000000) / dfa_levels_detail$Household.count
+
+dfa_education_detail$Avg_Net_Worth <- (dfa_education_detail$Net.worth * 1000000) / dfa_education_detail$Household.count
 
 
+# calculating annual average household income
+
+dfa_levels_detail$Year <- as.numeric(substr(dfa_levels_detail$Date, 1, 4))
+dfa_education_detail$Year <- as.numeric(substr(dfa_education_detail$Date, 1, 4))
+
+dfa_race_filtered <- subset(dfa_levels_detail, Year >= 1990 & Year <= 2025)
+dfa_edu_filtered <- subset(dfa_education_detail, Year >= 1990 & Year <= 2025)
+
+annual_race_networth <- aggregate(Avg_Net_Worth ~ Year + Category, data = dfa_race_filtered, FUN = mean)
+annual_edu_networth <- aggregate(Avg_Net_Worth ~ Year + Category, data = dfa_edu_filtered, FUN = mean)
 
 # functions to calculate racial wealth ratios 
 

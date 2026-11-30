@@ -17,6 +17,7 @@ prepare_plot_data <- function(data) {
     
     if ("Avg_Net_Worth" %in% names(data)) {
       value <- data$Avg_Net_Worth
+      
     } else if ("Liabilities" %in% names(data)) {
       value <- data$Liabilities
     } else {
@@ -25,7 +26,6 @@ prepare_plot_data <- function(data) {
     
   } else if ("Education Level" %in% names(data)) {
     group <- data$`Education Level`
-    
     if ("Avg_Net_Worth" %in% names(data)) {
       value <- data$Avg_Net_Worth
     } else if ("Net Worth" %in% names(data)) {

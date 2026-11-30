@@ -195,9 +195,9 @@ liabilities_education <- bind_rows(`No High School Diploma` = prepare_plot_data(
 plot_group_trend(liabilities_education, "Liabilities Over Time by Education Level", "Liabilities", "Education Level")
 ```
 
-### Log Scale Plot 
+### Log Scale Plot
 
-## Annual Average House hold net worth by race 
+## Annual Average House hold net worth by race
 
 ```{r}
 race_plot_data <- prepare_plot_data(annual_race_networth)
@@ -216,7 +216,7 @@ race_networth_boxplot
 
 These annual values are averages of quarterly per household estimates, these are group-level estimates, not actual real, individual households, and hence the box plot shows how average house hold net worth estimates vary over time for each racial group rather than the distribution of wealth among individula households
 
-## Annual Average House hold net worth by Education level 
+## Annual Average House hold net worth by Education level
 
 ```{r}
 edu_plot_data <- prepare_plot_data(annual_edu_networth)
@@ -224,9 +224,9 @@ edu_networth_plot <- plot_group_trend(edu_plot_data, "Avergae Household Net Wort
 edu_networth_plot
 ```
 
-##  
+## 
 
-### Ratio plots 
+### Ratio plots
 
 This graph compares average house hold net worth ratios between white households and black, hispanic, and other households from 19190 to 2025
 
