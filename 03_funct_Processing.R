@@ -83,7 +83,7 @@ scfYRCatSelection <- function (data, givenColName) { # *
     raceCol <- data[[2]] #<- column location of "Category"
     yearCol <- data[[1]] # <- column location of "year"
     chosenCat <- data[[givenColName]]
-    
+  
     newData <- data.frame(Year = yearCol, Category = raceCol, Value = chosenCat) #can be renamed with renameColumn func
     return(newData)
   } else {
@@ -280,6 +280,102 @@ linear_graph <- function(race_df, ratio_col_name, year_col_name, title, race_col
          lwd = c(NA, 2, 1))
   return(model_for_ratio)
 }
+
+#' Functions marked with a star will most likely have to be removed
+#' as they are only used once, which defeats the purpose of the function
+#' and should be used for general data cleaning.
+
+# List all functions and their uses. Then, list any new functions
+# that may be added to the code.
+# renameColumn(): renames a column based on 3 arguments: 
+# - a given dataset
+# - the original column name in vector form
+# - the new column name in vector form
+#
+#
+# dfaRetrieveQuartersPerYearAvg(): 
+# this can only work with datasets prefixed with DFA, as only those datasets
+# report quarters in years rather than whole years. This function takes in 
+# two arguments:
+# - a given dfa dataset,
+# - a given category in the dataset. for example, if the argument is
+# "Networth", it will take all rows in the Networth column and add up each
+# quarter within that year, so networth reported quarterly in 2000 will be 
+# averaged into one year, and so on.
+
+
+# *dfaEduRename(): this can only work with datasets prefixed DFA, as only those
+# datasets can report quarters in years rather whole years. This function takes
+# in two arguments:
+# - a given dfa education dataset
+# - a category (column name) found in the dfa Education dataset
+# reuses the renameColumn() and dfaRetrieveQuartersPerYearAvg() functions
+
+
+
+# *scfPrefixRemovable(): only works with datasets prefixed SCF
+# This function takes in one argument:
+# - a given scf dataset
+# removes the prefix "Non-hispanic" from data entries in the SCF dataset.
+
+
+# *scfEduRename(): only works with datasets prefixed SCF
+# This function takes in one argument:
+# - a given scf dataset
+# renames entried in the column named "education" in the SCF dataset
+
+
+# scfYRCatSelection(): only works with datasets prefixed SCF
+# This functions takes in two arguments:
+# - a given scf dataset
+# - a given column name within the scf dataset
+# # retrieves a new dataframe filtered from the original SCF dataset, containing 
+# the year, race, and the given category. This does not change anything in the dataset,
+# but rather grabs columns from the original SCF dataset and outputs it into a new dataframe
+# for the purpose of easier readability
+
+# im not entirely sure if this function should be removed entirely and be added
+# into data cleaning or to keep this function instead. Can't this be performed by a filter
+# function with null/ NA preset arguments? im not sure.
+
+
+# *retrieveRaceVs function series.
+# the retrieveRaceVs series will retrieve a given category based on the variables 
+# we as a team decided on before beginning the project. It is split into 5 functions
+# that retrieve Net worth, financial assets, debt, liabilities, and retirement account
+# worth. These functions only take in one argument:
+# - a race category found in the DFA and SCF rows. 
+
+# However, I believe these functions can be collapsed into one function, reducing the amount
+# of code needed and repetitiveness in the data processing section of the project.
+# This will be the most likely course of action and be completed before monday.
+
+# lookup variable:
+# a dataframe created that is used as a reference for the retrieveEduVsOf5Args().
+# this variable is mainly used to differentiate between SCF and DFA levels, as
+# they both contain different categories that need to be retrieved at once and merged
+# into one dataframe
+
+# retrieveEduVsOf5Args()
+# education levels is used as a common variable for each of the 5 variables.
+# so if a bachelor education level is requested, the function will return
+# the 5 variables our time decided on beforehand, which includes:
+# Net worth, financial assets, debt, liabilities, and retirement account
+# worth. 
+
+
+
+
+# Functions to be added based on plan made:
+
+
+
+#' "functions regarding ratios". Create a function that takes in any dataset
+#' based on the DFA data sets. ENSURE TO SPECICIFY THE DATASET USED
+#' IN THE FUNCTION'S DESCRIPTION
+#' 
+#' overall revision of the data processing rmd
+
 
 
 

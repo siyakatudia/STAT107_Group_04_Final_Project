@@ -189,6 +189,7 @@ annual_race_networth <- aggregate(Avg_Net_Worth ~ Year + Category, data = dfa_ra
 
 annual_edu_networth <- aggregate(Avg_Net_Worth ~ Year + Category, data = dfa_edu_filtered, FUN = mean)
 
+dfa_levels_detail
 
 ```
 
