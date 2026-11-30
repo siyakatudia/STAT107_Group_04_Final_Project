@@ -187,10 +187,11 @@ annual_race_networth <- aggregate(Avg_Net_Worth ~ Year + Category, data = dfa_ra
 
 annual_edu_networth <- aggregate(Avg_Net_Worth ~ Year + Category, data = dfa_edu_filtered, FUN = mean)
 
+dfa_levels_detail
 
 ```
 
-### Calling the Ratio functions to calculate ratios 
+### Calling the Ratio functions to calculate ratios
 
 ```{r}
 white_black_ratio <- calculateRatio(annual_race_networth, "White", "Black")
@@ -200,7 +201,7 @@ white_hispanic_ratio <- calculateRatio(annual_race_networth, "White", "Hispanic"
 white_other_ratio <- calculateRatio(annual_race_networth, "White", "Other")
 ```
 
-### Combining the datasets 
+### Combining the datasets
 
 ```{r}
 all_ratios <- rbind(white_black_ratio [, c("Year", "Ratio", "Group")], white_hispanic_ratio[, c("Year", "Ratio", "Group")], white_other_ratio[, c("Year", "Ratio", "Group")])

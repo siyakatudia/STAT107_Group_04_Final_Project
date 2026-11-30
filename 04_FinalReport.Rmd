@@ -52,19 +52,19 @@ they need for themselves and, if in families, their children.
 
 ## Executive Summary
 
--   The project examines differences in household wealth and other
-    financial measure across racial groups in the United States
+- The project examines differences in household wealth and other
+  financial measure across racial groups in the United States
 
--   SCF and DFA data provide complementary information about household
-    finances and distribution of wealth across demographic groups
+- SCF and DFA data provide complementary information about household
+  finances and distribution of wealth across demographic groups
 
--   Prelimnary Visualizations compare net wroth, income, assets,
-    retirement account values, liabilities and debt across racial groups
-    and educational attainment levels
+- Prelimnary Visualizations compare net wroth, income, assets,
+  retirement account values, liabilities and debt across racial groups
+  and educational attainment levels
 
--   Further analysis is required to determine which factors may
-    contribute to observed wealth differences and weather education can
-    help explain the racial wealth gap
+- Further analysis is required to determine which factors may contribute
+  to observed wealth differences and weather education can help explain
+  the racial wealth gap
 
 ## Data
 
@@ -134,21 +134,21 @@ groups.
 
 ## Analysis
 
--   For the data visualization, we plan to compare the data more clearly
-    using different types of graphs, such as a histogram or linear
-    plots. We plan to use different values to measure wealth and compare
-    them between races. we also plan on comparing specific years to each
-    other to inspect the wealth gap closer. For the second part of the
-    project, once the data has been processed and cleaned, we will
-    include graphs of educational levels between race categories. As
-    well as use graphs to view current accessibility of higher education
-    to assist in determining future decisions.
+- For the data visualization, we plan to compare the data more clearly
+  using different types of graphs, such as a histogram or linear plots.
+  We plan to use different values to measure wealth and compare them
+  between races. we also plan on comparing specific years to each other
+  to inspect the wealth gap closer. For the second part of the project,
+  once the data has been processed and cleaned, we will include graphs
+  of educational levels between race categories. As well as use graphs
+  to view current accessibility of higher education to assist in
+  determining future decisions.
 
--   As of now, the data processing functions can use work. For the most
-    part they function under strict conditions, but are working to
-    loosening those restrictions to then be able to work with our given
-    datasets freely. More data is required to come to an accurate
-    conclusion of our research question.
+- As of now, the data processing functions can use work. For the most
+  part they function under strict conditions, but are working to
+  loosening those restrictions to then be able to work with our given
+  datasets freely. More data is required to come to an accurate
+  conclusion of our research question.
 
 We plan to calculate descriptive statistics, compare wealth trends
 across racial groups and examine differences in financial measure across
