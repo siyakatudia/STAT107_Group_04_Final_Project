@@ -13,6 +13,7 @@ knitr::opts_chunk$set(echo = TRUE)
 library(tidyverse)
 
 load("Data/Processed/12_DataSaving.RData")
+#Diego's Writing and Code:
 ```
 
 # Processing code
@@ -34,67 +35,260 @@ source("03_funct_Processing.R")
 
 ```
 
-### Defining the Racial Wealth Gap
+### Converting to Single Dollars + Averaging
 
-Five variables are used to determine wealth within race. Mean Net Worth, Retirement Account Value, Total Debt, Liabilities, and Financial Assets. Each of the 5 will be defined for each race which include Hispanic, Asian, Black, White, and Other \<- (Every race that doesn't fall in the other 4).
+A function has been created to:
+
+1.  Convert all units from millions of dollars into single dollars
+2.  Average out all quarters in the DFA Data set (come back to fix for full name of set) and combine into their respective year
+
+What the table represents now is the average amount of dollars per household in each category.
+
+Data sets are processed further here:
 
 ```{r}
-# Networth between Race - Reported Yearly in Quarters since 1989 based on DFA. 
-#                         Quarters averaged into years. Dropped 1989 and 2026 due to
-#                         incomplete quarter report.                        
+#Original data sets:
+dfa_levels_detail
+dfa_education_detail
 
-netWorthAvgHispanic <- retrieveRaceVsNetworth("Hispanic")
-netWorthAvgBlack <- retrieveRaceVsNetworth("Black")
-netWorthAvgWhite <- retrieveRaceVsNetworth("White")
-netWorthAvgOther <- retrieveRaceVsNetworth("Other")
+#Averaged data sets:
+annualAvgPerHousehold <- dfaRetrieveAnnualAvgPerHousehold(dfa_levels_detail)
+annualEduAvgPerHousehold <- dfaRetrieveAnnualAvgPerHousehold(dfa_education_detail)
 
-#View(netWorthAvgHispanic)
+# Renaming Columns for annualAvgPerHousehold
+oldColVec <- c("Category", "Net.worth")
+newColVec <- c("Race", "Net Worth")
+annualAvgPerHousehold <- renameColumn(annualAvgPerHousehold, oldColVec, newColVec)
+
+# Renaming Columns and Entries for annualEduAvgPerHousehold
+oldEduColVec <- c("Category" , "Net.worth")
+newEduColVec <- c("Education Level", "Net Worth")
+annualEduAvgPerHousehold <- renameColumn(annualEduAvgPerHousehold, oldEduColVec, newEduColVec)
+
+annualEduAvgPerHousehold <- dataEntryRename(annualEduAvgPerHousehold, "Education Level"
+                                            , "HS", "High School")
+annualEduAvgPerHousehold <- dataEntryRename(annualEduAvgPerHousehold, "Education Level"
+                                            , "NoHS", "No High School")
+annualEduAvgPerHousehold <- dataEntryRename(annualEduAvgPerHousehold, "Education Level"
+                                            , "SomeCollege", "Some College")
+
+#Final Processed Sets:
+View(annualAvgPerHousehold)
+View(annualEduAvgPerHousehold)
+
+```
+
+### Defining wealth by Race
+
+Five variables are used to determine wealth within race. Mean Net Worth, Retirement Account Value, Total Debt, Liabilities, and Financial Assets. Each of the 5 will be defined for each race which include Hispanic, Asian, Black, White, and Other ( \<- update description)
+
+\* Keep in mind that since this is averaged, many of this data may be skewed, causing initial interpretation inaccuracies. However the data itself is correct.
+
+```{r}
+
+# Average Net Worth / Household by Race in USD:
+nwWhite <- showX(annualAvgPerHousehold, "White", "Net Worth")
+
+nwBlack <- showX(annualAvgPerHousehold, "Black", "Net Worth")
+
+nwHispanic <- showX(annualAvgPerHousehold, "Hispanic", "Net Worth")
+
+nwOther <- showX(annualAvgPerHousehold, "Other", "Net Worth")
 
 
-# Retirement Account Value between Race - Reported every 3 years since 1989 based on SCF.
-rtrmAccValHispanic <- retrieveRaceVsRetrMntAccWorth("Hispanic")
-rtrmAccValueBlack <- retrieveRaceVsRetrMntAccWorth("Black")
-rtrmAccValueWhite <- retrieveRaceVsRetrMntAccWorth("White")
-rtrmAccValueOther <- retrieveRaceVsRetrMntAccWorth("Other")
+# Average Assets / Household by Race in USD:
+assetsWhite <- showX(annualAvgPerHousehold, "White", "Assets")
+
+assetsBlack <- showX(annualAvgPerHousehold, "Black", "Assets")
+
+assetsHispanic <- showX(annualAvgPerHousehold, "Hispanic", "Assets")
+
+assetsOther <- showX(annualAvgPerHousehold, "Other", "Assets")
 
 
-# Total Debt between Race - Reported every 3 years since 1989 based on SCF.
+# Average Liabilities / Household by Race in USD:
+liabWhite <- showX(annualAvgPerHousehold, "White", "Liabilities")
 
-totDebtHispanic <- retrieveRaceVsDebt("Hispanic")
-totDebtBlack <- retrieveRaceVsDebt("Black")
-totDebtWhite <- retrieveRaceVsDebt("White")
-totDebtOther <- retrieveRaceVsDebt("Other")
+liabBlack <- showX(annualAvgPerHousehold, "Black", "Liabilities")
 
+liabHispanic <- showX(annualAvgPerHousehold, "Hispanic", "Liabilities")
 
-# Liabilities (reponsiblity to pay) between Race - Reported Yearly in Quarters since 
-#                                                  1989 based on DFA. 
-#                                                  Quarters averaged into years. 
-#                                                  Dropped 1989 and 2026 due to
-#                                                  incomplete quarter report.  
-
-liabHispanic <- retrieveRaceVsLiabilities("Hispanic")
-liabBlack <- retrieveRaceVsLiabilities("Black")
-liabWhite <- retrieveRaceVsLiabilities("White")
-liabOther <- retrieveRaceVsLiabilities("Other")
-
-
-# Financial Assets between Race - Reported Yearly in Quarters since 1989 based on DFA.
-#                                 Quarters averaged into years. Dropped 1989 and 2026
-#                                 due to incomplete quarter report. 
-
-finAssetsHispanic <- retrieveRaceVsFinancialAssets("Hispanic")
-finAssetsBlack <- retrieveRaceVsFinancialAssets("Black")
-finAssetsWhite <- retrieveRaceVsFinancialAssets("White")
-finAssetsOther <- retrieveRaceVsFinancialAssets("Other")
+liabOther <- showX(annualAvgPerHousehold, "Other", "Liabilities")
 
 
 ```
 
-### Defining Wealth by Education
+### Defining wealth by Education
 
 Next is to define wealth by education levels. Our research question wants to explore the possibility of education being one of the causes of the racial wealth gap. As of now, there is no clear way to tie race to our given education level and wealth data, as making such assumptions without the proper data to back the claims would be inaccurate. This data will be created from the main DFA Education set as an anchor to confirm/relate findings once we obtain clear data tying race, education level, and wealth together.
 
+(\<- also update description)
+
 ```{r}
+
+# Average Net Worth / Household by Education Level in USD:
+nwNoHs <- showX(annualEduAvgPerHousehold, "No High School", "Net Worth")
+
+nwHs <- showX(annualEduAvgPerHousehold, "High School", "Net Worth")
+
+nwSmCollege <- showX(annualEduAvgPerHousehold, "Some College", "Net Worth")
+
+nwCollege <- showX(annualEduAvgPerHousehold, "College", "Net Worth")
+
+
+# Average Assets / Household by Education Level in USD:
+assetsNoHs <- showX(annualEduAvgPerHousehold, "No High School", "Assets")
+
+assetsHs <- showX(annualEduAvgPerHousehold, "High School", "Assets")
+
+assetsSmCollege <- showX(annualEduAvgPerHousehold, "Some College", "Assets")
+
+assetsCollege <- showX(annualEduAvgPerHousehold, "College", "Assets")
+
+
+# Average Libailities / Household by Education Level in USD:
+
+liabNoHs <- showX(annualEduAvgPerHousehold, "No High School", "Liabilities")
+
+liabHs <- showX(annualEduAvgPerHousehold, "High School", "Liabilities")
+
+liabSmCollege <- showX(annualEduAvgPerHousehold, "Some College", "Liabilities")
+
+liabCollege <- showX(annualEduAvgPerHousehold, "College", "Liabilities")
+
+
+
+
+```
+
+### Ratios (Race)
+
+(description goes here. update in the future)
+
+```{r}
+# Baseline will be white
+
+#Ratio of white vs race in terms of net worth
+
+nwWhiteBlack <- calculateRaceRatio(annualAvgPerHousehold, "White", "Black", "Net Worth")
+nwWhiteBlack <- renameColumn(nwWhiteBlack, 
+                             c("Primary_Race", "Secondary_Race"), 
+                             c("White", "Black"))
+
+
+nwWhiteHispanic <- calculateRaceRatio(annualAvgPerHousehold, "White", "Hispanic", "Net Worth")
+nwWhiteHispanic <- renameColumn(nwWhiteHispanic, 
+                             c("Primary_Race", "Secondary_Race"), 
+                             c("White", "Hispanic"))
+
+nwWhiteOther <- calculateRaceRatio(annualAvgPerHousehold, "White", "Other", "Net Worth")
+nwWhiteOther <- renameColumn(nwWhiteOther, 
+                             c("Primary_Race", "Secondary_Race"), 
+                             c("White", "Other"))
+
+
+# Ratio of white vs race in terms of assets
+
+assetsWhiteBlack <- calculateRaceRatio(annualAvgPerHousehold, "White", "Black", "Assets")
+assetsWhiteBlack <- renameColumn(assetsWhiteBlack, 
+                             c("Primary_Race", "Secondary_Race"), 
+                             c("White", "Black"))
+
+assetsWhiteHispanic <- calculateRaceRatio(annualAvgPerHousehold, "White", "Hispanic", "Assets")
+assetsWhiteHispanic <- renameColumn(assetsWhiteHispanic, 
+                                c("Primary_Race", "Secondary_Race"), 
+                                c("White", "Hispanic"))
+
+assetsWhiteOther <- calculateRaceRatio(annualAvgPerHousehold, "White", "Other", "Assets")
+assetsWhiteOther <- renameColumn(assetsWhiteOther, 
+                                 c("Primary_Race", "Secondary_Race"), 
+                                 c("White", "Other"))
+
+
+# Ratio of white vs race in terms of liabilities
+
+liabWhiteBlack <- calculateRaceRatio(annualAvgPerHousehold, "White", "Black", "Liabilities")
+liabWhiteBlack <- renameColumn(liabWhiteBlack, 
+                                 c("Primary_Race", "Secondary_Race"), 
+                                 c("White", "Black"))
+
+liabWhiteHispanic <- calculateRaceRatio(annualAvgPerHousehold, "White", "Hispanic", "Liabilities")
+liabWhiteHispanic <- renameColumn(liabWhiteHispanic, 
+                               c("Primary_Race", "Secondary_Race"), 
+                               c("White", "Black"))
+
+liabWhiteOther <- calculateRaceRatio(annualAvgPerHousehold, "White", "Other", "Liabilities")
+liabWhiteOther <- renameColumn(liabWhiteOther, 
+                                 c("Primary_Race", "Secondary_Race"), 
+                                 c("White", "Other"))
+
+# code above remains untested. will test soon *
+
+# Ratios between other groups may be tested by inputting different race arguments
+```
+
+### Ratios (Education Level)
+
+```{r}
+#Baseline will be college
+
+#Ratio of college education vs other education levels by net worth
+
+nwCollegeNoHs <- calculateEduRatio(annualEduAvgPerHousehold, 
+                                   "College", "No High School", 
+                                   "Net Worth")
+nwCollegeNoHs <- renameColumn(nwCollegeNoHs, 
+                              c("Primary_Education_Level", "Secondary_Education_Level"),
+                              c("College", "No High School"))
+
+nwCollegeHs <- calculateEduRatio(annualEduAvgPerHousehold, 
+                                   "College", "High School", 
+                                   "Net Worth")
+nwCollegeHs <- renameColumn(nwCollegeHs, 
+                              c("Primary_Education_Level", "Secondary_Education_Level"),
+                              c("College", "High School"))
+
+nwCollegeSmCollege <- calculateEduRatio(annualEduAvgPerHousehold, 
+                                 "College", "Some College", 
+                                 "Net Worth")
+nwCollegeSmCollege <- renameColumn(nwCollegeSmCollege, 
+                            c("Primary_Education_Level", "Secondary_Education_Level"),
+                            c("College", "Some College"))
+
+#Ratio of college education vs other education levels by assets
+assetsCollegeNoHs <- calculateEduRatio(annualEduAvgPerHousehold, 
+                                   "College", "No High School", 
+                                   "Assets")
+assetsCollegeNoHs <- renameColumn(assetsCollegeNoHs, 
+                              c("Primary_Education_Level", "Secondary_Education_Level"),
+                              c("College", "No High School")) 
+
+assetsCollegeHs <- calculateEduRatio(annualEduAvgPerHousehold, 
+                                 "College", "High School", 
+                                 "Assets")
+assetsCollegeHs <- renameColumn(assetsCollegeHs, 
+                            c("Primary_Education_Level", "Secondary_Education_Level"),
+                            c("College", "High School"))
+
+assetsCollegeSmCollege <- calculateEduRatio(annualEduAvgPerHousehold, 
+                                        "College", "Some College", 
+                                        "Assets")
+assetsCollegeSmCollege <- renameColumn(assetsCollegeSmCollege, 
+                                   c("Primary_Education_Level", "Secondary_Education_Level"),
+                                   c("College", "Some College"))
+
+
+
+# code above remains untested. will test soon *
+
+# Ratios between other groups may be tested by inputting different education level arguments
+
+```
+
+```{r}
+# *decide on what to do with this code chunk later*
+
+
 # Networth between Education Levels - Reported Yearly in Quarters since 1989 based on DFA. 
 #                                     Quarters averaged into years. Dropped 1989 and 2026 due
 #                                     to incomplete quarter report.  
@@ -140,7 +334,7 @@ finAssetsSmCllg <- retrieveEduVsOf5Args("Some College", "Financial Assets")
 finAssetsCllgDg <- retrieveEduVsOf5Args("College Degree", "Financial Assets")
 
 
-
+# End Diego's writing and code
 ```
 
 saving the processed data into a new environment
