@@ -27,6 +27,7 @@ The processed code shall be relevant towards the driving research question our t
 Is there a racial wealth gap? If so, can the racial wealth gap be explained by educational accessibility?
 
 ```{r Fuctions Import}
+# Begin Diego's Code:
 
 # Import reusable functions here from R file here:
 
