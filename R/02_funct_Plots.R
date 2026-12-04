@@ -100,3 +100,13 @@ linear_graph <- function(race_df, ratio_col_name, year_col_name, title, race_col
          lwd = c(NA, 2, 1))
   return(model_for_ratio)
 }
+
+## Plot Functions (defaulted to work with scf_mean and dfa_levels. can be adjusted for the other data sets by specifying where the race category will be coming from (ex: scf_median$Category, dfa_shares_$Category, etc.))
+
+scf_race_boxplot <- function(scf_comparison_factor, race_category = scf_mean$Category){
+  boxplot(scf_comparison_factor ~ race_category, col = color_cord, xlab = NULL, ylab = NULL)
+}
+
+dfa_race_boxplot <- function(dfa_comparison_factor, race_category = dfa_levels$Category){
+  boxplot(dfa_comparison_factor ~ race_category, col = color_cord, xlab = NULL, ylab = NULL)
+}
