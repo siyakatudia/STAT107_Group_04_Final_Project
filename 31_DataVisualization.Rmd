@@ -195,9 +195,9 @@ liabilities_education <- bind_rows(`No High School Diploma` = prepare_plot_data(
 plot_group_trend(liabilities_education, "Liabilities Over Time by Education Level", "Liabilities", "Education Level")
 ```
 
-### Log Scale Plot 
+### Log Scale Plot
 
-## Annual Average House hold net worth by race 
+## Annual Average House hold net worth by race
 
 ```{r}
 race_plot_data <- prepare_plot_data(annual_race_networth)
@@ -216,7 +216,7 @@ race_networth_boxplot
 
 These annual values are averages of quarterly per household estimates, these are group-level estimates, not actual real, individual households, and hence the box plot shows how average house hold net worth estimates vary over time for each racial group rather than the distribution of wealth among individula households
 
-## Annual Average House hold net worth by Education level 
+## Annual Average House hold net worth by Education level
 
 ```{r}
 edu_plot_data <- prepare_plot_data(annual_edu_networth)
@@ -224,9 +224,9 @@ edu_networth_plot <- plot_group_trend(edu_plot_data, "Avergae Household Net Wort
 edu_networth_plot
 ```
 
-##  
+## 
 
-### Ratio plots 
+### Ratio plots
 
 This graph compares average house hold net worth ratios between white households and black, hispanic, and other households from 19190 to 2025
 
@@ -239,14 +239,11 @@ ratio_plots <- plot_group_trend(all_ratios, "Relative Racial Wealth Gap Over Tim
 ratio_plots
 ```
 
-
-
-
 ## Linear Modeling:
 
-The following graphs show the linear models of each of the net worth ratios. 
+The following graphs show the linear models of each of the net worth ratios.
 
-```{r} 
+```{r}
 # Viewing the Ratio of Net Worth between White and Black Households:
 
 white_black_linear_model <- linear_graph(white_black_ratio, 
@@ -267,8 +264,8 @@ summary(white_black_linear_model)
 # which, as a positive value, means that white people make more than black people at a steady pace over the years
 
 ```
-  
-```{r} 
+
+```{r}
 # Viewing the Ratio of Net Worth between White and Hispanic Households:
 
 white_hispanic_linear_model <- linear_graph(white_hispanic_ratio, 
@@ -306,4 +303,5 @@ summary(white_other_linear_model)
 # it is a positive value, which still does mean that white people make more than "other" races at a consistent rate.  
 
 ```
+
 #test commit
