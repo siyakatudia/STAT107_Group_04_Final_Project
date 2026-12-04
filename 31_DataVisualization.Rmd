@@ -70,8 +70,7 @@ title(main = "Net Worth vs Race (1989-2025)", xlab = "Race", ylab = "Net Worth (
 
 By comparing the Net Worth of both data sets, we can gather evidence to further support the claim that there is a racial wealth gap. The SCF data set (Survey of Consumer Finances) and the DFA data set (Distributional Financial Accounts) both show that overall, people who identified as White have a higher net worth than every other race.
 
-
-The plots below are of aggregated households, with networth in trillions of dollars
+The plots below are of aggregated households, with net worth in trillions of dollars
 
 ## Education by Race:
 
@@ -94,9 +93,9 @@ plot_group_boxplot(networth_data, "Distribution of Net Worth by Race", "Net Wort
 ```{r}
 debt_data <- bind_rows( Black = prepare_plot_data(totDebtBlack), Hispanic = prepare_plot_data(totDebtHispanic), White = prepare_plot_data(totDebtWhite), Other = prepare_plot_data(totDebtOther), .id = "Race")
 
-plot_group_trend(networth_data, "Debt Over Time by Race", "Debt")
+plot_group_trend(debt_data, "Debt Over Time by Race", "Debt")
 
-plot_group_boxplot(networth_data, "Distribution of Debt by Race", "Debt")
+plot_group_boxplot(debt_data, "Distribution of Debt by Race", "Debt")
 ```
 
 ## Analyzing Retirement Account by race
@@ -104,9 +103,9 @@ plot_group_boxplot(networth_data, "Distribution of Debt by Race", "Debt")
 ```{r}
 retirement_data <- bind_rows(Black = prepare_plot_data(rtrmAccValueBlack), Hispanic = prepare_plot_data(rtrmAccValHispanic), White = prepare_plot_data(rtrmAccValueWhite), Other = prepare_plot_data(rtrmAccValueOther), .id = "Race")
 
-plot_group_trend(networth_data, "Retirement Account Value Over Time by Race", "Retirement Account Value")
+plot_group_trend(retirement_data, "Retirement Account Value Over Time by Race", "Retirement Account Value")
 
-plot_group_boxplot(networth_data, "Distribution of Retirement Account Value by Race", "Retirement Account Value")
+plot_group_boxplot(retirement_data, "Distribution of Retirement Account Value by Race", "Retirement Account Value")
 ```
 
 ## Analyzing Financial Assets by race
@@ -114,21 +113,10 @@ plot_group_boxplot(networth_data, "Distribution of Retirement Account Value by R
 ```{r}
 financial_assets_data <- bind_rows(Black = prepare_plot_data(finAssetsBlack), Hispanic = prepare_plot_data(finAssetsHispanic), White = prepare_plot_data(finAssetsWhite), Other = prepare_plot_data(finAssetsOther), .id = "Race")
 
-plot_group_trend(networth_data, "Financial Assets Value Over Time by Race", "Financial Assets")
+plot_group_trend(financial_assets_data, "Financial Assets Value Over Time by Race", "Financial Assets")
 
-plot_group_boxplot(networth_data, "Distribution of Financial Assets by Race", "Financial Assets")
-```
+plot_group_boxplot(financial_assets_data, "Distribution of Financial Assets by Race", "Financial Assets")
 
-## 
-
-## Analyzing Liabilities by race
-
-```{r}
-liabilities_data <- bind_rows(Black = prepare_plot_data(liabBlack), Hispanic = prepare_plot_data(liabHispanic), White = prepare_plot_data(liabWhite), Other = prepare_plot_data(liabOther), .id = "Race")
-
-plot_group_trend(networth_data, "Liabilities Value Over Time by Race", "Liabilities")
-
-plot_group_boxplot(networth_data, "Distribution of Liabilities by Race", "Liabilities")
 ```
 
 ## Analyzing Net Worth by Education level
@@ -175,9 +163,9 @@ liabilities_education <- bind_rows(`No High School Diploma` = prepare_plot_data(
 plot_group_trend(liabilities_education, "Liabilities Over Time by Education Level", "Liabilities", "Education Level")
 ```
 
-### Log Scale Plot 
+### Log Scale Plot
 
-## Annual Average House hold net worth by race 
+## Annual Average House hold net worth by race
 
 ```{r}
 race_plot_data <- prepare_plot_data(annual_race_networth)
@@ -196,7 +184,7 @@ race_networth_boxplot
 
 These annual values are averages of quarterly per household estimates, these are group-level estimates, not actual real, individual households, and hence the box plot shows how average house hold net worth estimates vary over time for each racial group rather than the distribution of wealth among individula households
 
-## Annual Average House hold net worth by Education level 
+## Annual Average House hold net worth by Education level
 
 ```{r}
 edu_plot_data <- prepare_plot_data(annual_edu_networth)
@@ -204,9 +192,11 @@ edu_networth_plot <- plot_group_trend(edu_plot_data, "Avergae Household Net Wort
 edu_networth_plot
 ```
 
-##  
+## 
 
-### Ratio plots 
+# Ratio plots
+
+## Racial Net Worth Plots
 
 This graph compares average house hold net worth ratios between white households and black, hispanic, and other households from 19190 to 2025
 
@@ -219,24 +209,58 @@ ratio_plots <- plot_group_trend(all_ratios, "Relative Racial Wealth Gap Over Tim
 ratio_plots
 ```
 
+## Education Net Worth Ratios
 
+```{r}
+education_networth_ratio_plot<- plot_group_trend(all_edu_ratios, "Relative Net Worth by Education Level Over Time",  "Net Worth Ratio", "Education Comparison")
 
+education_networth_ratio_plot
+```
 
+A ratio above 1, shows that the average household net worth estimate for individuals with a college degree is higher than the comparison education group. An increasing ratio indicates that the difference is growing over time
 
-## Linear Modeling:
+## Liabilities to assets Ratios by race 
 
-# To further view the ratios between races and education levels, we have utilized linear modeling. By fitting the ratio into a linear regression model, comparing each ratio over the years, we can view the long term trends easier. Each graph follows the ratios, with White (or College level education) on the numerator, and the compared race or college level on the denominator. 
+```{r}
+liabilities_assets_ratio_plot <- plot_group_trend(liabilities_assets_ratio, "Liabilities-to-Assets Ratio Over Time by Race", "Liabilities / Assets", "Race")
+liabilities_assets_ratio_plot
+```
 
-# The listed values are what we used to derive the accuracy of the data used and to view if there are any linear trends within the ratios.
+This ratio measures liabilities relative to assets at the aggregated racial- group level. this is not an interpretation of individual debt percentage
 
-# Multiple R-squared: states the percentage of variation in graph due to change in time. this helps us see how much of the change in ratios is due to actual changes in the economy or view inequality versus how much of the change is simply due to general change over time.  
-# t-statistic: the t-statistic states how many standard deviations away from Ho the observed value would be. here, Ho is the hypothesis that there is no change in the ratio between the two observed variables.
-# Slope: the slope is mainly viewed on a positive or negative basis, with a positive slope showing an increasing gap that favors the two base variables (White households or College level education), and a negative slope showing a decrease in the gap. for the example of liabilities: a decrease in the gap could either mean a decrease in white or college level liabilities, or an increase in the compared variables liabilities. our linear tests do not specifiy which scenario is true. 
-# P-value: the p-value is used to check the probability of random chance. the smaller the p-value, the less of a chance the obesrvations are due to chance. typically, a p-value less than 0.05 is acceptable to conclude that the observations are not random chance. 
+## Liabilities to Net Worth Ratios by race 
 
-# Net Worth Between Race
+```{r}
+liabilities_networth_ratio_plot <- plot_group_trend(liabilities_networth_ratio, "Liabilities to Net Worth Ratio by Race", "Liabilities / Net Worth")
 
-```{r} 
+liabilities_networth_ratio_plot
+```
+
+This ratio measures liabilities relative to net worth at the aggregated racial- group level. A higher ratio means liabilities are much larger relative to net worth
+
+# Linear Modeling:
+
+### To further view the ratios between races and education levels, we have utilized linear modeling. By fitting the ratio into a linear regression model, comparing each ratio over the years, we can view the long term trends easier. Each graph follows the ratios, with White (or College level education) on the numerator, and the compared race or college level on the denominator.
+
+The models use year as the explanatory varaible and the relevant ratio as the response variable.
+
+The slope tests weather there is a linear trend in the ratio over time. This null hypothesis is that the slope is 0
+
+A positive slop indicates an increasing ratio, whereas a negative slope indicates a decreasing ratio. The p-value is used to assess evidence against the null hypothesis
+
+### The listed values are what we used to derive the accuracy of the data used and to view if there are any linear trends within the ratios.
+
+### Multiple R-squared: states the percentage of variation in graph due to change in time. this helps us see how much of the change in ratios is due to actual changes in the economy or view inequality versus how much of the change is simply due to general change over time.
+
+### t-statistic: the t-statistic states how many standard deviations away from Ho the observed value would be. here, Ho is the hypothesis that there is no change in the ratio between the two observed variables.
+
+### Slope: the slope is mainly viewed on a positive or negative basis, with a positive slope showing an increasing gap that favors the two base variables (White households or College level education), and a negative slope showing a decrease in the gap. for the example of liabilities: a decrease in the gap could either mean a decrease in white or college level liabilities, or an increase in the compared variables liabilities. our linear tests do not specifiy which scenario is true.
+
+### P-value: the p-value is used to check for evidence, if the null hypothesis is true ornot, A p values of lower than 0.05 means there isn't enough evidence to accept null hypothesis  .
+
+## Net Worth Ratios Between Racial Groups 
+
+```{r}
 # Viewing the Ratio of Net Worth between White and Black Households:
 
 white_black_linear_model <- linear_graph(white_black_ratio, 
@@ -292,9 +316,9 @@ summary(white_other_linear_model)
 # it is a positive value, which still does mean that white people make more than "other" races at a consistent rate.  
 
 ```
-  
-# Assets Between Race
-  
+
+## Asset Ratio Between Racial Groups
+
 ```{r}
 # Viewing the Ratio of Assets between White and Black Households:
 
@@ -341,9 +365,9 @@ summary(linear_model_assets_white_other)
 # P-value: 0.000164
 
 ```
-  
-# Liabilities Between Race
-  
+
+## Liabilities Ratios Between Racial Groups
+
 ```{r}
 # Viewing the Ratio of Liabilites between White and Black Households:
 
@@ -391,9 +415,9 @@ summary(linear_model_liab_white_other)
 # P-value: 0.971
 
 ```
-  
-# Net Worth Between Education Levels
-  
+
+## Net Worth Ratios Between Education Levels
+
 ```{r}
 # Viewing the Ratio of Net Worth between College Graduates and No High School:
 
@@ -441,9 +465,9 @@ summary(linear_model_nw_college_sm)
 # P-value: 5.26e-12
 
 ```
-  
-# Assets Between Education Levels
-  
+
+## Assets Ratios Between Education Levels
+
 ```{r}
 #Viewing the Ratio of Assets between College Graduates and No High School:
 
@@ -490,3 +514,9 @@ summary(linear_model_assets_college_sm)
 # Slope: +0.03502
 # P-value: 1.25e-15
 ```
+
+# Interpretation and Limitations 
+
+The linear models above test whether each ratio has linear trend over time. They do not test wheather the group's average values are statistically different from one in a particular year
+
+The Race and education datasets are separate group-level summaries. They do not link an individual household's race, education, and wealth, so the results cannot establish that education causes or explains the racial wealth gap

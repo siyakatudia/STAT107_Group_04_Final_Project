@@ -399,7 +399,7 @@ save(netWorthAvgHispanic, netWorthAvgBlack, netWorthAvgWhite, netWorthAvgOther,
 ### Calculating quarterly, average household net worth
 
 ```{r}
-#calculating quarterly, average household net worth 
+#calculating quarterly, average average household net worth 
 
 dfa_levels_detail$Avg_Net_Worth <- (dfa_levels_detail$Net.worth * 1000000) / dfa_levels_detail$Household.count
 
@@ -421,7 +421,7 @@ annual_edu_networth <- aggregate(Avg_Net_Worth ~ Year + Category, data = dfa_edu
 
 ```
 
-### Calling the Ratio functions to calculate ratios
+### Calling the Ratio functions to calculate net worth ratios
 
 ```{r}
 white_black_ratio <- calculateRatio(annual_race_networth, "White", "Black")
@@ -438,10 +438,43 @@ all_ratios <- rbind(white_black_ratio [, c("Year", "Ratio", "Group")], white_his
 
 names(all_ratios)[2] <- "Value"
 
-# standardizing the names 
+```
+
+### Calculating education ratios 
+
+```{r}
+coll_nhs_ratio <- calculateRatio(annual_edu_networth, "College", "NoHS")
+
+coll_hs_ratio <- calculateRatio(annual_edu_networth, "College", "HS")
+
+coll_SC_ratio <- calculateRatio(annual_edu_networth, "College", "SomeCollege")
 
 
-install.packages("gt")
-library(gt)
+```
 
+### Combining the datasets
+
+```{r}
+all_edu_ratios <- rbind(coll_nhs_ratio[, c("Year", "Ratio", "Group")], coll_hs_ratio[, c("Year", "Ratio", "Group")], coll_SC_ratio[, c("Year", "Ratio", "Group")])
+
+names(all_edu_ratios)[2] <- "Value"
+```
+
+### Calculating Liabilities/Assets Ratio 
+
+```{r}
+annual_race_financial <- dfaRetrieveAnnualAvgPerHousehold(dfa_levels_detail)
+
+annual_race_financial$LA_Ratio <- annual_race_financial$Liabilities / annual_race_financial$Assets
+
+liabilities_assets_ratio <- data.frame(Year = annual_race_financial$Date, Group = annual_race_financial$Category, Value = annual_race_financial$LA_Ratio)
+
+```
+
+### Calculating Liabilities/Net Worth Ratio 
+
+```{r}
+annual_race_financial$LN_Ratio <- annual_race_financial$Liabilities / annual_race_financial$Net.worth
+
+liabilities_networth_ratio <- data.frame(Year = annual_race_financial$Date, Group = annual_race_financial$Category, Value = annual_race_financial$LN_Ratio)
 ```
