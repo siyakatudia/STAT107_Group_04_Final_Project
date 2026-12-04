@@ -16,27 +16,6 @@ load("Data/Processed/22_DataSaving.RData")
 source("R/02_funct_Plots.R")
 ```
 
-### PLOT FUNCTIONS DEFINED BELOW: WILL BE ADDED IN A SEPARATE FILE ON GITHUB ONCE I FIGURE OUT WHY I'M HAVING TROUBLE CLONING THE REPOSITORY AND PUSHING LOCAL COMMITS.
-
-```{r}
-## Colors according to different categories of race:
-color_cord <- c("lightblue1", "pink1", "yellow","lightgreen" )
-# Green = White / White, non-Hispanic
-# Blue = Black / Black, non-Hispanic
-# Pink = Hispanic
-# Yellow = Other
-
-## Plot Functions (defaulted to work with scf_mean and dfa_levels. can be adjusted for the other data sets by specifying where the race category will be coming from (ex: scf_median$Category, dfa_shares_$Category, etc.))
-
-scf_race_boxplot <- function(scf_comparison_factor, race_category = scf_mean$Category){
-  boxplot(scf_comparison_factor ~ race_category, col = color_cord, xlab = NULL, ylab = NULL)
-}
-
-dfa_race_boxplot <- function(dfa_comparison_factor, race_category = dfa_levels$Category){
-  boxplot(dfa_comparison_factor ~ race_category, col = color_cord, xlab = NULL, ylab = NULL)
-}
-```
-
 ## Purpose:
 
 Visualization of the necessary data taken from the raw data sets. Utilizing plots and graphs.
@@ -90,6 +69,7 @@ title(main = "Net Worth vs Race (1989-2025)", xlab = "Race", ylab = "Net Worth (
 ## Further Financial Analysis (Cont.):
 
 By comparing the Net Worth of both data sets, we can gather evidence to further support the claim that there is a racial wealth gap. The SCF data set (Survey of Consumer Finances) and the DFA data set (Distributional Financial Accounts) both show that overall, people who identified as White have a higher net worth than every other race.
+
 
 The plots below are of aggregated households, with networth in trillions of dollars
 
@@ -242,8 +222,10 @@ ratio_plots
 
 
 
+
 ## Linear Modeling:
 
+# To further view the ratios between races and education levels, we have utilized linear modeling. By fitting the ratio into a linear regression model, comparing each ratio over the years, we can view the long term trends easier. Each graph follows the ratios, with White (or College level education) on the numerator, and the compared race or college level on the denominator. 
 
 # Net Worth Between Race
 
