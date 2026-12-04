@@ -206,6 +206,8 @@ groups.
   to view current accessibility of higher education to assist in
   determining future decisions.
 
+- For the data visualization, we utilized linear plots, box plots, and linear models to view the data. Box plots were used for direct comparison between variables. Linear graphs were used to view the ratios between race or education level categories as compared to each other. 
+
 - As of now, the data processing functions can use work. For the most
   part they function under strict conditions, but are working to
   loosening those restrictions to then be able to work with our given
