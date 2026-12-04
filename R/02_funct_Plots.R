@@ -73,3 +73,40 @@ plot_group_boxplot <- function(data, plot_title, y_label, group_label = "Group")
   ggplot(data, aes(x = Group, y = Value, fill = Group)) + geom_boxplot() + labs(title = plot_title, x = group_label, y = y_label)
 }
 
+# Funtion that creates the linear model graph of ratio_col_name and year_col_name. (The ratio we are observing of the data frame graphed over time)
+# Uses the ratio data frames created in 21_Data_Processing.Rmd
+# Returns model_for_ratio to view the summary
+linear_graph <- function(race_df, ratio_col_name, year_col_name, title, race_color, ylabel){
+  
+  model_for_ratio <- lm(ratio_col_name ~ year_col_name, race_df)
+  
+  plot(year_col_name, ratio_col_name,
+       pch = 16,
+       col = race_color,
+       main = title,
+       xlab = "Year",
+       ylab = ylabel,
+       ylim = c(min(c(0.8, ratio_col_name), na.rm = TRUE), max(ratio_col_name, na.rm = TRUE) * 1.15))
+  
+  abline(model_for_ratio, col = "red", lwd = 2)
+  
+  abline(h = 1, lty = 2, col = "black")
+  
+  legend("bottomright",
+         legend = c("Observed Ratio", "Linear Trend", "Equality Reference (Ratio = 1)"),
+         col = c(race_color, "red", "black"),
+         pch = c(19, NA, NA),
+         lty = c(NA, 1, 2),
+         lwd = c(NA, 2, 1))
+  return(model_for_ratio)
+}
+
+## Plot Functions (defaulted to work with scf_mean and dfa_levels. can be adjusted for the other data sets by specifying where the race category will be coming from (ex: scf_median$Category, dfa_shares_$Category, etc.))
+
+scf_race_boxplot <- function(scf_comparison_factor, race_category = scf_mean$Category){
+  boxplot(scf_comparison_factor ~ race_category, col = color_cord, xlab = NULL, ylab = NULL)
+}
+
+dfa_race_boxplot <- function(dfa_comparison_factor, race_category = dfa_levels$Category){
+  boxplot(dfa_comparison_factor ~ race_category, col = color_cord, xlab = NULL, ylab = NULL)
+}

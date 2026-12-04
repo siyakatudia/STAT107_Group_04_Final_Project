@@ -46,8 +46,3 @@ Step-By-Step Instructions:
   3. Open and Run 11_DataCleaning.Rmd to import, clean, and save the cleaned datastes in Data/Processed
   4. Open and Run 21_Data_Processing.Rmd to load the clean datasets, source the processing functions and save the processed datasets into a new environment 
   5. Open and Run 31_Data_Visualization.Rmd loads the prvious environment and creates plots 
-
-(instructions for data visualization, to be put near the end)
-  1. Data must be loaded into the global environment in RStudio via the .01_DataCleaning.Rmd file
-  2. Load functions at the beginning of the file once in RStudio (will be placed into 02_funct_Plots.R after figuring out the technical issues)
-  3. Code will show data visualizations in the form of boxplots. These will compare Before Tax Income vs Race and Net Worth vs Race for the SCF data set. It will also contain Net Worth vs Race for the DFA data set.

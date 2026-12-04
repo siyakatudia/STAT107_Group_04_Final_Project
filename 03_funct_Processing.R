@@ -4,7 +4,9 @@ dfa_levels_detail <- read.csv("Data/Raw/DFA/dfa-race-levels-detail.csv")
 scf_mean <- read.csv("Data/Raw/SCF/interactive_bulletin_charts_racecl4_mean.csv")
 dfa_education_detail <- read.csv("Data/Raw/DFA/dfa-education-levels-detail.csv") 
 scf_education_mean <- read.csv("Data/Raw/SCF/interactive_bulletin_charts_edcl_mean.csv")
+# scf_levels_mean <- read.csv("Data/Raw/SCF/")
 
+#Diego's code:
 
 renameColumn <- function(dataset, nameOfCol, toRenameVec) {
   if (all(nameOfCol %in% names(dataset)) && (length(nameOfCol) == length(toRenameVec))) {
@@ -59,17 +61,109 @@ dfaRetrieveQuartersPerYearAvg <- function (data) {
     
 }
 
+# nominal dollars (not adjusted for inflation)
 dfaRetrieveAnnualAvgPerHousehold <- function(data) {
+  yrsOnly <- substring(data$Date, 1, 4)
+  numYrsConv <- as.numeric(yrsOnly)
   
-  dfaRetrieveQuartersPerYearAvg()
+  logVecRange <- numYrsConv >= 1990 & numYrsConv <= 2025
+  
+  newData <- data[logVecRange, ]
+  newData$Date <- numYrsConv[logVecRange]
   
   numericCols <- names(newData)[sapply(newData, is.numeric)]
   
-  financialCols <- setdiff(numericCols, c("Date", "Household count")) # <- removes date and household count columns
+  financialCols <- setdiff(numericCols, c("Date", "Household.count"))
   
-  for(cols in financialCols) {
-    newData[[cols]]
+  for (col in financialCols) {
+    newData[[col]] <- (newData[[col]] * 1000000) / newData[["Household.count"]]
   }
+  
+  annualData <- aggregate(. ~ Date + Category, data = newData, FUN = mean)
+  
+  
+  return(annualData)
+}
+
+
+
+calculateRaceRatio <- function(data, primRace, secRace, category) {
+  if (primRace == secRace) {
+    stop ("Enter two unique race categories from your data set")
+  }
+  
+  if (!(category %in% names(data))) {
+    stop("Enter a valid category. Our team's arguments for the DFA set are Net.worth, Assets, and Liabilities")
+  }
+  
+  if (!(primRace %in% data[[2]]) || !(secRace %in% data[[2]])) {
+    stop("Either one or both race arguments are invalid. Enter a valid race argument from your data input")
+  }
+  
+  #1 represents the column position of the date in the data set
+  #2 represents the column position of the category (race in this case) in the data set
+
+  data_primRace <- data[data[[2]] == primRace, c(1, which(names(data) == category))]
+  data_secRace <- data[data[[2]] == secRace, c(1, which(names(data) == category))]
+  
+  data_primRace <- renameColumn(data_primRace, names(data_primRace)[2], "Primary_Race")
+  data_secRace <- renameColumn(data_secRace, names(data_secRace)[2], "Secondary_Race")
+  
+  newData <- merge(data_primRace, data_secRace, by = names(data)[1])
+  
+  newData$Ratios <- ifelse(newData$Secondary_Race == 0, NA, (newData$Primary_Race / newData$Secondary_Race))
+  
+  return (newData)
+}
+
+
+calculateEduRatio <- function(data, primEdu, secEdu, category) {
+  if (primEdu == secEdu) {
+    stop ("Enter two unique education levels from your data set")
+  }
+  
+  if (!(category %in% names(data))) {
+    stop("Enter a valid category from your data set. Our team's arguments for the DFA set are Net.worth, Assets, and Liabilities")
+  }
+  
+  if (!(primEdu %in% data[[2]]) || !(secEdu %in% data[[2]])) {
+    stop("Either one or both education level arguments are invalid. Enter a valid education level argument from your data set")
+  }
+  
+  #1 represents the column position of the date in the data set
+  #2 represents the column position of the category (race in this case) in the data set
+  
+  data_primEdu <- data[data[[2]] == primEdu, c(1, which(names(data) == category))]
+  data_secEdu <- data[data[[2]] == secEdu, c(1, which(names(data) == category))]
+  
+  data_primEdu <- renameColumn(data_primEdu, names(data_primEdu)[2], "Primary_Education_Level")
+  data_secEdu <- renameColumn(data_secEdu, names(data_secEdu)[2], "Secondary_Education_Level")
+  
+  newData <- merge(data_primEdu, data_secEdu, by = names(data)[1])
+  
+  newData$Ratios <- ifelse(newData$Secondary_Education_Level == 0, NA, (newData$Primary_Education_Level / newData$Secondary_Education_Level))
+  
+  return (newData)
+}
+
+showX <- function(data, rowEntry = NULL, categories) {
+  if (!is.null(rowEntry) && !(rowEntry %in% data[[2]])) {
+    stop("Enter a valid row entry from your data set")
+  }
+  if (is.null(rowEntry)) {
+    shownData <- data
+  } else {
+    shownData <- data[data[[2]] == rowEntry, ]
+  }
+  
+  if(!all(categories %in% names(data))) {
+    stop("One or more of the category arguments are invalid. Input all valid category arguments.")
+  }
+  
+  shownData <- shownData[, c(1, 2, which(names(shownData) %in% categories))]
+  
+  return (shownData)
+  
 }
 
 
@@ -92,132 +186,6 @@ scfYRCatSelection <- function (data, givenColName) { # *
 }
 
 
-
-
-
-lookup <- data.frame(
-  args = c("Net Worth", "Liabilities", "Debt", "Retirement Account Value", "Financial Assets"),
-  source  = c("DFA", "DFA", "SCF", "SCF", "DFA"),
-  rawName  = c("Net.worth", "Liabilities", "Debt", "Retirement_Accounts", "Financial.assets"))
-scfEduRenamed <- scfEduRename(scf_education_mean)
-
-retrieveEduVsOf5Args <- function (eduLvl, arg) { 
-  if (!(eduLvl %in% scfEduRenamed[["Education Level"]])) {
-    stop("Input Valid of 4 Education Levels: No High School Diploma, High School Diploma, Some College, College Degree for first argument")
-    
-  }
-  
-  if (!(arg %in% lookup$args)) {
-    stop("Input Valid of 5 Arguments: Net Worth, Liabilities, Debt, 
-         Retirement Account Value, 
-         or Financial Assets for second argument.")
-  }
-  
-  lookupVar <- match(arg, lookup$args)
-  sourceVar <- lookup$source[lookupVar]
-  rawNameVar <- lookup$rawName[lookupVar]
-
-  
-  if (sourceVar == "DFA") {
-    argTable <- dfaEduRename(dfa_education_detail, rawNameVar)
-
-    corrVal <- (argTable$`Education Level` == as.character(eduLvl))
-    
-    argTable <- argTable[corrVal, ]
-    
-    argTable <- renameColumn(argTable, rawNameVar, arg)
-
-    
-    argTable <- argTable[(order(argTable$Year, decreasing= TRUE)), ]
-    
-    
-    return(finalArgTable)
-    
-  } else if (sourceVar == "SCF") {
-    argTable <- scfEduRenamed
-    
-    
-    yearCol <- argTable[["Year"]] 
-    eduCol <- argTable[["Education Level"]]
-    argCol <- argTable[[rawNameVar]]
-    
-    corrVal <- (argTable$`Education Level` == as.character(eduLvl))
-    
-    
-    
-    finalArgTable <- data.frame(Year = yearCol, Edu = eduCol, argu = argCol)
-    
-    finalArgTable <- finalArgTable[corrVal, ]
-    
-    finalArgTable <- renameColumn(finalArgTable, "Edu", "Education Level")
-    finalArgTable <- renameColumn(finalArgTable, "argu", arg)
-    
-    finalArgTable <- finalArgTable[(order(finalArgTable$Year, decreasing = TRUE)), ]
-    
-    return(finalArgTable)
-    
-  } else {
-    stop("Ran into error")
-  }
-
-}
-
-retrieveRaceVsOf55Args(race, arg){
-  
-  if (!(race %in% dfa_levels[["Category"]])) {
-    stop("Input Valid Race Argument: White, Black, Hispanic, Other")
-  }
-  
-  if (!(arg %in% lookup$args)) {
-    stop("Input Valid of 5 Arguments: Net Worth, Liabilities, Debt, 
-         Retirement Account Value, 
-         or Financial Assets for second argument.")
-  }
-  
-  lookupVar <- match(arg, lookup$args)
-  sourceVar <- lookup$source[lookupVar]
-  rawNameVar <- lookup$rawName[lookupVar]
-  
-  if (sourceVar == "DFA") {
-    newdata <- dfa_levels_detail
-    
-
-  } else if (sourceVar == "SCF") {
-    newData <- scfPrefixRemovable(scf_mean)
-    
-    yearCol <- newData[["Year"]] 
-    eduCol <- newData[["Race"]]
-    argCol <- newData[[rawNameVar]]
-  }
-}
-
-newData <- scfPrefixRemovable(scf_mean)
-
-View(newData)
-
-newData <- 
-
-
-
-
-
-# This function will order by which category in the processed datasets, descending, For example,
-# if the function calls to be ordered by net worth, the function will return a dataset
-# that shall be ordered by net worth, descending. This will overwrite the default ordered by date, descending.
-orderBy <- function(data, category) {
-  if (category %in% names(data)) {
-    newOrder <- order(data[[category]], decreasing = TRUE)
-    data <- data[newOrder, ]
-    return(data)
-  } else {
-    stop("Enter a valid category for your data to order by")
-  }
-}
-
-showX <- fuction (data, category1 = NA, category2 = NA, category3 = NA, category4 = NA, category5 = NA) {
-  
-}
-
 #Siya's code:
 
 #calculating quarterly, average household net worth 
@@ -235,6 +203,7 @@ dfa_levels_detail$Year <- as.numeric(substr(dfa_levels_detail$Date, 1, 4))
 dfa_race_filtered <- subset(dfa_levels_detail, Year >= 1990 & Year <= 2025)
 
 annual_race_networth <- aggregate(Avg_Net_Worth ~ Year + Category, data = dfa_race_filtered, FUN = mean)
+
 
 calculateRatio <- function(data, numerator_race, denominator_race) {
   numerator <- subset(data, Category == numerator_race)          ##defining the numerator and denominator 
@@ -254,6 +223,9 @@ calculateRatio <- function(data, numerator_race, denominator_race) {
   
   return(ratio_data)
 }
+
+white_black_ratio <- calculateRatio(annual_race_networth, "White", "Black")
+white_black_ratio
 
 #Mateo's code:
 linear_graph <- function(race_df, ratio_col_name, year_col_name, title, race_color, ylabel){
@@ -280,103 +252,5 @@ linear_graph <- function(race_df, ratio_col_name, year_col_name, title, race_col
          lwd = c(NA, 2, 1))
   return(model_for_ratio)
 }
-
-#' Functions marked with a star will most likely have to be removed
-#' as they are only used once, which defeats the purpose of the function
-#' and should be used for general data cleaning.
-
-# List all functions and their uses. Then, list any new functions
-# that may be added to the code.
-# renameColumn(): renames a column based on 3 arguments: 
-# - a given dataset
-# - the original column name in vector form
-# - the new column name in vector form
-#
-#
-# dfaRetrieveQuartersPerYearAvg(): 
-# this can only work with datasets prefixed with DFA, as only those datasets
-# report quarters in years rather than whole years. This function takes in 
-# two arguments:
-# - a given dfa dataset,
-# - a given category in the dataset. for example, if the argument is
-# "Networth", it will take all rows in the Networth column and add up each
-# quarter within that year, so networth reported quarterly in 2000 will be 
-# averaged into one year, and so on.
-
-
-# *dfaEduRename(): this can only work with datasets prefixed DFA, as only those
-# datasets can report quarters in years rather whole years. This function takes
-# in two arguments:
-# - a given dfa education dataset
-# - a category (column name) found in the dfa Education dataset
-# reuses the renameColumn() and dfaRetrieveQuartersPerYearAvg() functions
-
-
-
-# *scfPrefixRemovable(): only works with datasets prefixed SCF
-# This function takes in one argument:
-# - a given scf dataset
-# removes the prefix "Non-hispanic" from data entries in the SCF dataset.
-
-
-# *scfEduRename(): only works with datasets prefixed SCF
-# This function takes in one argument:
-# - a given scf dataset
-# renames entried in the column named "education" in the SCF dataset
-
-
-# scfYRCatSelection(): only works with datasets prefixed SCF
-# This functions takes in two arguments:
-# - a given scf dataset
-# - a given column name within the scf dataset
-# # retrieves a new dataframe filtered from the original SCF dataset, containing 
-# the year, race, and the given category. This does not change anything in the dataset,
-# but rather grabs columns from the original SCF dataset and outputs it into a new dataframe
-# for the purpose of easier readability
-
-# im not entirely sure if this function should be removed entirely and be added
-# into data cleaning or to keep this function instead. Can't this be performed by a filter
-# function with null/ NA preset arguments? im not sure.
-
-
-# *retrieveRaceVs function series.
-# the retrieveRaceVs series will retrieve a given category based on the variables 
-# we as a team decided on before beginning the project. It is split into 5 functions
-# that retrieve Net worth, financial assets, debt, liabilities, and retirement account
-# worth. These functions only take in one argument:
-# - a race category found in the DFA and SCF rows. 
-
-# However, I believe these functions can be collapsed into one function, reducing the amount
-# of code needed and repetitiveness in the data processing section of the project.
-# This will be the most likely course of action and be completed before monday.
-
-# lookup variable:
-# a dataframe created that is used as a reference for the retrieveEduVsOf5Args().
-# this variable is mainly used to differentiate between SCF and DFA levels, as
-# they both contain different categories that need to be retrieved at once and merged
-# into one dataframe
-
-# retrieveEduVsOf5Args()
-# education levels is used as a common variable for each of the 5 variables.
-# so if a bachelor education level is requested, the function will return
-# the 5 variables our time decided on beforehand, which includes:
-# Net worth, financial assets, debt, liabilities, and retirement account
-# worth. 
-
-
-
-
-# Functions to be added based on plan made:
-
-
-
-#' "functions regarding ratios". Create a function that takes in any dataset
-#' based on the DFA data sets. ENSURE TO SPECICIFY THE DATASET USED
-#' IN THE FUNCTION'S DESCRIPTION
-#' 
-#' overall revision of the data processing rmd
-
-
-
 
 

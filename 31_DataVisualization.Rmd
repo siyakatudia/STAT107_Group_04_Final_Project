@@ -16,27 +16,6 @@ load("Data/Processed/22_DataSaving.RData")
 source("R/02_funct_Plots.R")
 ```
 
-### PLOT FUNCTIONS DEFINED BELOW: WILL BE ADDED IN A SEPARATE FILE ON GITHUB ONCE I FIGURE OUT WHY I'M HAVING TROUBLE CLONING THE REPOSITORY AND PUSHING LOCAL COMMITS.
-
-```{r}
-## Colors according to different categories of race:
-color_cord <- c("lightblue1", "pink1", "yellow","lightgreen" )
-# Green = White / White, non-Hispanic
-# Blue = Black / Black, non-Hispanic
-# Pink = Hispanic
-# Yellow = Other
-
-## Plot Functions (defaulted to work with scf_mean and dfa_levels. can be adjusted for the other data sets by specifying where the race category will be coming from (ex: scf_median$Category, dfa_shares_$Category, etc.))
-
-scf_race_boxplot <- function(scf_comparison_factor, race_category = scf_mean$Category){
-  boxplot(scf_comparison_factor ~ race_category, col = color_cord, xlab = NULL, ylab = NULL)
-}
-
-dfa_race_boxplot <- function(dfa_comparison_factor, race_category = dfa_levels$Category){
-  boxplot(dfa_comparison_factor ~ race_category, col = color_cord, xlab = NULL, ylab = NULL)
-}
-```
-
 ## Purpose:
 
 Visualization of the necessary data taken from the raw data sets. Utilizing plots and graphs.
@@ -90,6 +69,7 @@ title(main = "Net Worth vs Race (1989-2025)", xlab = "Race", ylab = "Net Worth (
 ## Further Financial Analysis (Cont.):
 
 By comparing the Net Worth of both data sets, we can gather evidence to further support the claim that there is a racial wealth gap. The SCF data set (Survey of Consumer Finances) and the DFA data set (Distributional Financial Accounts) both show that overall, people who identified as White have a higher net worth than every other race.
+
 
 The plots below are of aggregated households, with networth in trillions of dollars
 
@@ -195,9 +175,9 @@ liabilities_education <- bind_rows(`No High School Diploma` = prepare_plot_data(
 plot_group_trend(liabilities_education, "Liabilities Over Time by Education Level", "Liabilities", "Education Level")
 ```
 
-### Log Scale Plot
+### Log Scale Plot 
 
-## Annual Average House hold net worth by race
+## Annual Average House hold net worth by race 
 
 ```{r}
 race_plot_data <- prepare_plot_data(annual_race_networth)
@@ -216,7 +196,7 @@ race_networth_boxplot
 
 These annual values are averages of quarterly per household estimates, these are group-level estimates, not actual real, individual households, and hence the box plot shows how average house hold net worth estimates vary over time for each racial group rather than the distribution of wealth among individula households
 
-## Annual Average House hold net worth by Education level
+## Annual Average House hold net worth by Education level 
 
 ```{r}
 edu_plot_data <- prepare_plot_data(annual_edu_networth)
@@ -224,9 +204,9 @@ edu_networth_plot <- plot_group_trend(edu_plot_data, "Avergae Household Net Wort
 edu_networth_plot
 ```
 
-## 
+##  
 
-### Ratio plots
+### Ratio plots 
 
 This graph compares average house hold net worth ratios between white households and black, hispanic, and other households from 19190 to 2025
 
@@ -239,11 +219,24 @@ ratio_plots <- plot_group_trend(all_ratios, "Relative Racial Wealth Gap Over Tim
 ratio_plots
 ```
 
+
+
+
+
 ## Linear Modeling:
 
-The following graphs show the linear models of each of the net worth ratios.
+# To further view the ratios between races and education levels, we have utilized linear modeling. By fitting the ratio into a linear regression model, comparing each ratio over the years, we can view the long term trends easier. Each graph follows the ratios, with White (or College level education) on the numerator, and the compared race or college level on the denominator. 
 
-```{r}
+# The listed values are what we used to derive the accuracy of the data used and to view if there are any linear trends within the ratios.
+
+# Multiple R-squared: states the percentage of variation in graph due to change in time. this helps us see how much of the change in ratios is due to actual changes in the economy or view inequality versus how much of the change is simply due to general change over time.  
+# t-statistic: the t-statistic states how many standard deviations away from Ho the observed value would be. here, Ho is the hypothesis that there is no change in the ratio between the two observed variables.
+# Slope: the slope is mainly viewed on a positive or negative basis, with a positive slope showing an increasing gap that favors the two base variables (White households or College level education), and a negative slope showing a decrease in the gap. for the example of liabilities: a decrease in the gap could either mean a decrease in white or college level liabilities, or an increase in the compared variables liabilities. our linear tests do not specifiy which scenario is true. 
+# P-value: the p-value is used to check the probability of random chance. the smaller the p-value, the less of a chance the obesrvations are due to chance. typically, a p-value less than 0.05 is acceptable to conclude that the observations are not random chance. 
+
+# Net Worth Between Race
+
+```{r} 
 # Viewing the Ratio of Net Worth between White and Black Households:
 
 white_black_linear_model <- linear_graph(white_black_ratio, 
@@ -263,9 +256,7 @@ summary(white_black_linear_model)
 # from the summary we can also see that the estimated slope will equal 0.020754. 
 # which, as a positive value, means that white people make more than black people at a steady pace over the years
 
-```
 
-```{r}
 # Viewing the Ratio of Net Worth between White and Hispanic Households:
 
 white_hispanic_linear_model <- linear_graph(white_hispanic_ratio, 
@@ -283,9 +274,7 @@ summary(white_hispanic_linear_model)
 # the estimated slope is equal to 0.04781. 
 # as a positive value, it means that white people make more than hispanic people, increasing the ratio as time passes. 
 
-```
 
-```{r}
 #Viewing the Ratio of Net Worth between White and Other Households:
 
 white_other_linear_model <- linear_graph(white_other_ratio, 
@@ -303,5 +292,201 @@ summary(white_other_linear_model)
 # it is a positive value, which still does mean that white people make more than "other" races at a consistent rate.  
 
 ```
+  
+# Assets Between Race
+  
+```{r}
+# Viewing the Ratio of Assets between White and Black Households:
 
-#test commit
+linear_model_assets_white_black <- linear_graph(assetsWhiteBlack,
+                                                assetsWhiteBlack$Ratios,
+                                                assetsWhiteBlack$Date,
+                                                "White/Black Assets Over Time",
+                                                "orange", "Assets (White/Black)")
+
+summary(linear_model_assets_white_black)
+
+# Multiple R-squared: 0.3893 
+# t-statistic: 4.656
+# Slope: +0.035705
+# p-value: 4.78e-05
+
+
+# Viewing the Ratio of Assets between White and Hispanic Households:
+
+linear_model_assets_white_hispanic <- linear_graph(assetsWhiteHispanic, 
+                                                   assetsWhiteHispanic$Ratios, 
+                                                   assetsWhiteHispanic$Date, 
+                                                   "White/Hispanic Assets Over Time",
+                                                   "green", "Assets (White/Hispanic)")
+summary(linear_model_assets_white_hispanic)
+
+# Multiple R-squared: 0.5011
+# t-statistic: 5.844
+# Slope: +0.035705
+# p-value: 1.37e-06
+
+# Viewing the Ratio of Assets between White and Other Households:
+
+linear_model_assets_white_other <- linear_graph(assetsWhiteOther, 
+                                                assetsWhiteOther$Ratios,
+                                                assetsWhiteOther$Date,
+                                                "White/Other Assets Over Time",
+                                                "blue", "Assets (White/Other)")
+summary(linear_model_assets_white_other)
+
+# Multiple R-squared: 0.3443
+# t-statistic: 4.226
+# Slope: +0.011534
+# P-value: 0.000164
+
+```
+  
+# Liabilities Between Race
+  
+```{r}
+# Viewing the Ratio of Liabilites between White and Black Households:
+
+linear_model_liab_white_black <- linear_graph(liabWhiteBlack, 
+                                              liabWhiteBlack$Ratios,
+                                              liabWhiteBlack$Date,
+                                              "White/Black Liabilities Over Time",
+                                              "orange", "Liabilites (White/Black)")
+
+summary(linear_model_liab_white_black)
+
+# Multiple R-squared: 0.6641
+# t-statistic: -8.199
+# Slope: -0.017839
+# P-value: 1.45e-09
+
+# This is our first instance of a negative slope. This means that the gap between the liabilities of White and Black households is decreasing. This could mean that Black households have an increasing amount of debt when compared with White households over time. But our linear models do not entirely verify that. 
+
+# Viewing the Ratio of Liabilites between White and Hispanic Households:
+
+linear_model_liab_white_hispanic <- linear_graph(liabWhiteHispanic, 
+                                                 liabWhiteHispanic$Ratios,
+                                                 liabWhiteHispanic$Date, 
+                                                 "White/Hispanic Liabilities Over Time",
+                                                 "green", "Liabilities (White/Hispanic")
+summary(linear_model_liab_white_hispanic)  
+
+# Multiple R-squared: 0.01105
+# t-statistic: 0.616
+# Slope: +0.001654
+# P-value: 0.542
+
+#Viewing the Ratio of Liabilities between White and Other Households:
+
+linear_model_liab_white_other <- linear_graph(liabWhiteOther,
+                                              liabWhiteOther$Ratios,
+                                              liabWhiteOther$Date,
+                                              "White/Other Liabilities Over Time",
+                                              "blue", "Liabilities (White/Other")
+summary(linear_model_liab_white_other)
+
+# Multiple R-squared: 4.03e-05
+# t-statistic: -0.037
+# Slope: -3.613e-05
+# P-value: 0.971
+
+```
+  
+# Net Worth Between Education Levels
+  
+```{r}
+# Viewing the Ratio of Net Worth between College Graduates and No High School:
+
+linear_model_nw_college_nohs <- linear_graph(nwCollegeNoHs,
+                                             nwCollegeNoHs$Ratios,
+                                             nwCollegeNoHs$Date,
+                                             "College/No High School Net Worth Over Time",
+                                             "yellow2", "Net Worth (Collge/NoHS")
+summary(linear_model_nw_college_nohs)
+
+# Multiple R-squared: 0.863
+# t-statistic: 14.64
+# Slope: +0.20062
+# P-value: 3.06e-16
+
+
+# Viewing the Ratio of Net Worth between College Graduates and High School:
+
+Linear_model_nw_college_hs <- linear_graph(nwCollegeHs,
+                                           nwCollegeHs$Ratios,
+                                           nwCollegeHs$Date,
+                                           "College/High School Net Worth Over Time",
+                                           "purple", "Net Worth (College/HS)")
+
+summary(Linear_model_nw_college_hs)
+
+# Multiple R-squared: 0.7353
+# t-statistic: 9.718
+# Slope: +0.050886
+# P-value: 2.42e-11
+
+
+#Viewing the Ratio of Net Worth between College Graduates and Some College:
+
+linear_model_nw_college_sm <- linear_graph(nwCollegeSmCollege, 
+                                           nwCollegeSmCollege$Ratios,
+                                           nwCollegeSmCollege$Date,
+                                           "College/Some College Net Worth Over Time",
+                                           "pink", "Net Worth (College/Sm College)")
+summary(linear_model_nw_college_sm)
+
+# Multiple R-squared: 0.7578
+# t-statistic: 10.314
+# Slope: +0.037838
+# P-value: 5.26e-12
+
+```
+  
+# Assets Between Education Levels
+  
+```{r}
+#Viewing the Ratio of Assets between College Graduates and No High School:
+
+linear_model_assets_college_nohs <- linear_graph(assetsCollegeNoHs,
+                                                 assetsCollegeNoHs$Ratios,
+                                                 assetsCollegeNoHs$Date,
+                                                 "College/No High School Assets Over Time",
+                                                 "yellow2", "Assets (College/NoHS")
+
+summary(linear_model_assets_college_nohs)
+
+# Multiple R-squared: 0.8577
+# t-statistic: 14.31
+# Slope: +0.16344
+# P-value: 5.90e-16
+
+
+#Viewing the Ratio of Assets between College Graduates and High School:
+
+linear_model_assets_college_hs <- linear_graph(assetsCollegeHs,
+                                                 assetsCollegeHs$Ratios,
+                                                 assetsCollegeHs$Date,
+                                                 "College/High School Assets Over Time",
+                                                 "purple", "Assets (College/HS)")
+
+summary(linear_model_assets_college_hs)
+
+# Multiple R-squared: 0.7687
+# t-statistic: 10.63
+# Slope: +0.043629
+# P-value: 2.39e-12
+
+#Viewing the Ratio of Assets between College Graduates and Some High School:
+
+linear_model_assets_college_sm <- linear_graph(assetsCollegeSmCollege,
+                                               assetsCollegeSmCollege$Ratios,
+                                               assetsCollegeSmCollege$Date,
+                                               "College/Some College Assets Over Time",
+                                               "pink", "Assets (College/Sm College)")
+summary(linear_model_assets_college_sm)
+
+# Multiple R-squared: 0.8513
+# t-statistic: 13.95
+# Slope: +0.03502
+# P-value: 1.25e-15
+```
