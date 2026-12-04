@@ -227,6 +227,13 @@ ratio_plots
 
 # To further view the ratios between races and education levels, we have utilized linear modeling. By fitting the ratio into a linear regression model, comparing each ratio over the years, we can view the long term trends easier. Each graph follows the ratios, with White (or College level education) on the numerator, and the compared race or college level on the denominator. 
 
+# The listed values are what we used to derive the accuracy of the data used and to view if there are any linear trends within the ratios.
+
+# Multiple R-squared: states the percentage of variation in graph due to change in time. this helps us see how much of the change in ratios is due to actual changes in the economy or view inequality versus how much of the change is simply due to general change over time.  
+# t-statistic: the t-statistic states how many standard deviations away from Ho the observed value would be. here, Ho is the hypothesis that there is no change in the ratio between the two observed variables.
+# Slope: the slope is mainly viewed on a positive or negative basis, with a positive slope showing an increasing gap that favors the two base variables (White households or College level education), and a negative slope showing a decrease in the gap. for the example of liabilities: a decrease in the gap could either mean a decrease in white or college level liabilities, or an increase in the compared variables liabilities. our linear tests do not specifiy which scenario is true. 
+# P-value: the p-value is used to check the probability of random chance. the smaller the p-value, the less of a chance the obesrvations are due to chance. typically, a p-value less than 0.05 is acceptable to conclude that the observations are not random chance. 
+
 # Net Worth Between Race
 
 ```{r} 
@@ -353,13 +360,14 @@ summary(linear_model_liab_white_black)
 # Slope: -0.017839
 # P-value: 1.45e-09
 
+# This is our first instance of a negative slope. This means that the gap between the liabilities of White and Black households is decreasing. This could mean that Black households have an increasing amount of debt when compared with White households over time. But our linear models do not entirely verify that. 
 
 # Viewing the Ratio of Liabilites between White and Hispanic Households:
 
 linear_model_liab_white_hispanic <- linear_graph(liabWhiteHispanic, 
                                                  liabWhiteHispanic$Ratios,
                                                  liabWhiteHispanic$Date, 
-                                                 "White/Hispanic Liabilites Over Time",
+                                                 "White/Hispanic Liabilities Over Time",
                                                  "green", "Liabilities (White/Hispanic")
 summary(linear_model_liab_white_hispanic)  
 
