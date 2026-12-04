@@ -16,8 +16,6 @@ knitr::opts_chunk$set(echo = TRUE)
 
 ```{r echo = FALSE}
 source("03_funct_Processing.R")
-annualAvgPerHousehold <- dfaRetrieveAnnualAvgPerHousehold(dfa_levels_detail)
-print(head(annualAvgPerHousehold))
 ```
 
 ## Abstract
@@ -177,24 +175,32 @@ being 592 for each dataset. All financial measures are averaged and
 reported in millions. The Survey of Distributional Financial Accounts
 are not adjusted for inflation.
 
-Before we were able to begin plotting relationships, we needed to filter
-out the data first. Processing began by averaging each year's quarters
-into a single entry. For this to work, each year must have reported the
-complete 4 quarters. Therefore years 1989 and 2026 had to be dropped
-from the dataset as they did not report all 4 quarters. After completing
-this function, the original units had to be converted from millions of
-dollars into something interpretive. In this case, we converted from
-millions to single dollars. We did this by taking the total number
-reported per financial class and multiplying by 1,000,000, then dividing
-by number of households per observation. From there, we extracted the
-three measures of wealth we declared, which are net worth, assets, and
-liabilities. This gave us a table of financial measures per household
+Processing began by averaging each year's quarters into a single entry.
+For this to work, each year must have reported the complete 4 quarters.
+Therefore years 1989 and 2026 had to be dropped from the dataset as they
+did not report all 4 quarters. After completing this function, the
+original units had to be converted from millions of dollars into
+something interpretive. In this case, we converted from millions to
+single dollars. We did this by taking the total number reported per
+financial class and multiplying by 1,000,000, then dividing by number of
+households per observation. From there, we extracted the three measures
+of wealth we declared, which are net worth, assets, and liabilities.
+This gave us a table of financial measures per household. We used the
+same process to also process the DFA education dataset.
+
+We further processed this data into ratios. Our primary baseline for the
+race dataset was "White". The primary baseline for the education dataset
+was "College". We then created a ratio for each category, running the
+primary baseline against the other 3 variables for each financial
+measure. This created ratios to make it easier to visualize how far
+apart this gap was between races and education levels. While we are
+aware of the possibility of declaring new baselines and therefore
+creating even more ratio tables, for the simplicity of this project we
+have decided to not go further into that realm of complexity.
 
 ```{r echo = FALSE}
 
 ```
-
-While we were able to leave it as just averaged per h
 
 ## Visualization
 
