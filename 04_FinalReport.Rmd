@@ -5,6 +5,8 @@ date: "2026-11-04"
 output:
   pdf_document: default
   html_document: default
+header-includes: 
+- \usepackage{float}
 editor_options: 
   markdown: 
     wrap: 72
@@ -22,53 +24,43 @@ load("Data/Processed/22_DataSaving.RData")
 
 ## Abstract
 
-Current Revision of Abstract (Draft 2) :
-
 In the United States, it is clear that a wealth gap does exist between
-varying demographics. We as a team would like to invenstigate further
-into this relationship and identify what specifically may enlargen or
-shrink these gaps over time. The goal that our team seeks to accomplish
-is to identify a potential relationship between varying demographics and
-our selected financial measurements. The data we selected for our
-project originates from the Federal Reserve's Survey of Distributional
-Financial Accounts and Survey of Consumer finances. The Survey of
-Distributional Financial Accounts describes microeconomic categories
-across demographics including age, generation, educational level, race,
-wealth percentiles, and income. The groups we have chosen to represent
-our demographics are race and education level. Based on the categories
-reported in the Survey of Distributional Financial Accounts, we chose
-net worth, assets, and liabilities to represent our financial measures.
-We fitted linear regression models to describe the relationships between
-each demographic and financial measurements. Hypothesis testing was then
-conducted to determine which financial measurements are statistically
-significant in determining the wealth gap. Our findings indicate ...
+varying demographics. Our team proposed to invenstigate further into
+this relationship and identify what specifically may enlargen or shrink
+these gaps over time. The goal that we seek to accomplish is to identify
+a potential relationship between varying demographics and our selected
+financial measurements. These relationships represent wealth between
+groups. The data we selected for our project originates from the Federal
+Reserve's Survey of Distributional Financial Accounts and Survey of
+Consumer finances. The Survey of Distributional Financial Accounts
+describes micro-economic categories across demographics including age,
+generation, educational level, race, wealth percentiles, and income. The
+groups we have chosen to represent our demographics are race and
+education level. Based on the categories reported in the Survey of
+Distributional Financial Accounts, we chose net worth, assets, and
+liabilities to represent our financial measures. We fitted linear
+regression models to describe the relationships between each demographic
+and financial measurements. Hypothesis testing was then conducted to
+determine which financial measurements are statistically significant in
+determining the wealth gap. Our findings indicate ...
 
 ## Introduction
 
-Revision of Introduction (Draft 2):
-
-According to an article published by [Columbia Law
-School](https://scholarship.law.columbia.edu/faculty_scholarship/4541/),
-"Rapidly rising income and wealth inequality in the United States and
-other Western countries has been commonly identified as an inherent and
-nefarious feature of the capitalist system". Additionally, based on
-initial analysis of the data collected, we have no doubt that a wealth
-gap is present. This has been an issue in the United States for many
-years now, as we also believe this is largely due to capitalism.
-Affordability in areas such as California and New York are among the
-lowest in the nation, with increasing housing prices and costs of
-living. Therefore, our team sought to answer the proposed research
-question "Is the gap enlarging, shrinking or static? If changing, by how
-much?". We want to demonstrate this relationship between varying
-demographics and micro-economic factors provided in the data we have
-collected. We believe this will serve as a reference for future data
-collection and analysis for the coming years, as in the future the
-wealth gap over time may vary in size much more than present day.
-Additionally, this may help the government, specifically the U.S.
-Department of Treasury and related groups, to make informed decisions on
-where to allocate spending in the future.
-
-Current Revision of Introduction (Final Draft):
+Based on initial analysis of the data we collected, we have no doubt
+that a wealth gap is present between demographics. This has been an
+issue in the United States for many years now, as we also believe this
+is largely due to capitalism. Are the wealthy families of the U.S.
+growing wealthier? Therefore, our team sought to answer the proposed
+research question "Is the gap between demographics enlarging, shrinking
+or remaining the same? If changing, by how much?". We want to
+demonstrate this relationship between varying demographics and
+micro-economic factors provided in the data we have collected. We
+believe this will serve as a reference for future data collection and
+analysis for the coming years, as in the future the wealth gap over time
+may vary in size much more than present day. Additionally, this may help
+the government, specifically the U.S. Department of Treasury and related
+groups, to make informed decisions on where to allocate spending in the
+future.
 
 ## Executive Summary
 
@@ -85,18 +77,31 @@ Current Revision of Introduction (Final Draft):
   differences between different groups of race and education levels to
   then potentially determine a changing wealth gap over time.
 
-- (input if findings are statistically significant)
+- Using the summary of the linear modeling, we noted the p-value and 
+  the t-statistic of each ratio. A p-value of less than 0.05 is 
+  generally acceptable to show statistical significance and not random
+  chance. We also looked at the t-statistic compared to a Ho, where
+  Ho is the null hypothesis that there is no widening wealth gap. Most 
+  of the linear modeling had values that showed statistical significance 
+  in having extremely small p-values and a standard deviation in the 
+  t-statistic that allows us to reject the Ho. 
 
-- (input conclusion)
+- Linear regression modeling showed a persistent and statistically 
+  significant widening in the weath gap. We compared the control 
+  variables (college level education and white households) to the 
+  comparison variables and saw similar results. Most of the slopes 
+  for the linear modeling were positive, showing a increasingly widening
+  gap with the numerator (control variables) increasing and the denominator 
+  (comparison variables) decreasing. Due to these observations, we have 
+  conculded that the wealth and asset inequality across both racial and
+  educational levels has grown steadily over time. 
 
 ## Data
-
-Data Revision (Draft 2):
 
 The data collected for this project originates from the United States
 Federal Reserve Survey of Distributional Financial Accounts and Survey
 of Consumer Finances. Each were recovered from a zip file that can be
-found at [Survey of Consumer
+found at the Federal Reserve's website of [Survey of Consumer
 Finances](https://www.federalreserve.gov/econres/scfindex.htm){.uri} and
 [Survey of Distributional Financial
 Accounts](https://www.federalreserve.gov/releases/z1/dataviz/dfa/index.html){.uri}.
@@ -130,14 +135,29 @@ converted units and dividing by the total number of households reported
 for that year, a table that reports each micro-economic category in
 terms of average number of U.S. dollars per household is created. From
 there, we extract the desired wealth measures net worth, assets, and
-liabilities from the processed set.
+liabilities from the processed set. The following is a sample of the
+data we averaged and converted:
 
 ```{r echo = FALSE}
 annualAvgTable <- showX(annualAvgPerHousehold,
                    rowEntry = "White",
                    categories = c("Net Worth", "Assets", "Liabilities"))
-gt(tail(annualAvgTable))
-# come back to add names to the table
+
+gt(tail(annualAvgTable)) %>%
+  tab_options(
+    table.width = pct(100),
+    data_row.padding = px(10),
+    latex.tbl.pos = "H",
+  ) %>%
+  tab_header(
+    title = "Head of Average Wealth Measure per White Household in USD",
+    subtitle = "2025 - 2026"
+  )
+
+
+
+
+
 ```
 
 We further processed the data extracted into ratios to increase
@@ -149,11 +169,21 @@ was calculated based on the selected wealth measures we defined for each
 year from 1990 to 2025. While we are aware of the possibility of
 declaring new baselines and calculating new unique ratios, for the
 simplicity of this project we have chosen to not go deeper into ratio
-calculations and interpretations.
+calculations and interpretations. The following table is a sample of the
+data we processed into ratios:
 
 ```{r echo = FALSE}
-gt(nwWhiteBlack)
-# also come back to add names
+gt(tail(nwWhiteBlack)) %>%
+  tab_options(
+    table.width = pct(100),
+    data_row.padding = px(10),
+    latex.tbl.pos = "H"
+  ) %>%
+  tab_header(
+    title = "Head of White v.s Black Households: Net Worth in USD",
+    subtitle = "2020 - 2025"
+  )
+
 ```
 
 ## Visualization
@@ -196,35 +226,46 @@ groups.
 
 ## Analysis
 
-- For the data visualization, we plan to compare the data more clearly
-  using different types of graphs, such as a histogram or linear plots.
-  We plan to use different values to measure wealth and compare them
-  between races. we also plan on comparing specific years to each other
-  to inspect the wealth gap closer. For the second part of the project,
-  once the data has been processed and cleaned, we will include graphs
-  of educational levels between race categories. As well as use graphs
-  to view current accessibility of higher education to assist in
-  determining future decisions.
+- For the data visualization, we utilized linear plots, box plots, and 
+  linear models to view the data. Box plots were used for direct 
+  comparison between variables. Linear graphs were used to view the 
+  ratios between race or education level categories as compared to each 
+  other. Linear models were used to easily view the comparison ratios. 
+  The linear modeling fits a straight line through the plotted points 
+  of the ratios over the years. 
 
-- For the data visualization, we utilized linear plots, box plots, and linear models to view the data. Box plots were used for direct comparison between variables. Linear graphs were used to view the ratios between race or education level categories as compared to each other. 
-
-- As of now, the data processing functions can use work. For the most
-  part they function under strict conditions, but are working to
-  loosening those restrictions to then be able to work with our given
-  datasets freely. More data is required to come to an accurate
-  conclusion of our research question.
-
-We plan to calculate descriptive statistics, compare wealth trends
-across racial groups and examine differences in financial measure across
-racial groups, and educational attainment. We will also focus on
-completing the visualiazations and calculating numerical summaries and
-statistical tests like ANOVA and linear regression to compare and
-examine different wealth variables across racial groups and educational
-levels
+- The linear analysis is based off of the t-statistic, multiple 
+  R-squared, slope, and p-value. The t-statistic is used to view the 
+  model in comparison to Ho (where Ho is the null hypothesis, where 
+  there is no widening gap between observed variables). Multiple 
+  R-squared is used to compare how much of the movement in the graph is
+  due to change over time and how much movement in the graph is due to 
+  other variables. The polarity of the slope is used to see if the gap 
+  is widening or closing over time. Finally, the p-value is used to 
+  narrow down the data as random chance or as real world change. 
+  Generally, a p-value under 0.05 is accepted. 
 
 ## Conclusion
 
-state conclusion here
+- Using the data from the United States Federal Reserve Survey of 
+  Distributional Financial Accounts and Survey of Consumer Finances, we 
+  have analyzed the racial and educational wealth gaps over the past two 
+  decades. 
+
+  By using linear regression to compare the ratio between the control 
+  variable (White households or College level educaiton) and the compared
+  variable, we can view the trends over time. Overall, most of the linear
+  models reveal a statistically significant widening in the wealth gap for 
+  both racial and educational levels. The net worth and assets of both 
+  racial comparison and educational comparison steadily rose along the 
+  observed years. Although, the racial liabilities linear modeling shows
+  the opposite trend. With a negative slope, the ratio of white/black 
+  household liabilities shows that White households are taking on more
+  debt when compared to Black households, which is what leads to a 
+  smaller ratio over time. This, however, does not disprove the widening
+  wealth gap, as the assets still show a positive slope. Which shows that 
+  overall, White households still make more money, even if they have recently
+  been taking on more debt.
 
 ## Summary of Individual Contributions
 
@@ -246,8 +287,12 @@ Diego:
 
 - Wrote parts of the Abstract, Introduction, and Executive Summary
 
-Mateo: - Worked on the data visualization - Wrote parts of the
-README.txt and the FinalReport.Rmd files
+Mateo: 
+- Created boxplots and linear modeling functions
+
+- Applied linear regression models and interpreted the data
+
+- Wrote Analysis, Conclusion, and parts of the Excecutive Summary on the final report
 
 GitHub Repository Link:
 <https://github.com/siyakatudia/STAT107_Group_04_Final_Project>
