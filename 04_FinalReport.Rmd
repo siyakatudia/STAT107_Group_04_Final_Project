@@ -14,6 +14,12 @@ editor_options:
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
+```{r echo = FALSE}
+source("03_funct_Processing.R")
+annualAvgPerHousehold <- dfaRetrieveAnnualAvgPerHousehold(dfa_levels_detail)
+print(head(annualAvgPerHousehold))
+```
+
 ## Abstract
 
 Our team's research question aims to determine a general relationship
@@ -29,6 +35,23 @@ debt across demographic group. Since we have a race-based and a
 education-based datasets which provide separate group-level summaries,
 they do not directly establish a corealation. Further analysis and more
 detailed data would be necessary to investigate this relationship
+
+Current Revision of Abstract (Draft 1):
+
+In the United States, it is clear that there is a wealth gap. However,
+our team wants to investigate whether that wealth gap has been
+increasing or decreasing, as we believe this to be a growing issue with
+recent news. The data we selected for this project originates from the
+Federal Reserve Board's Survey of Distributional Financial Accounts and
+Survey of Consumer Finances. The Survey of Distributional Financial
+Accounts describes macro wealth totals across age, generation, education
+level, race, wealth percentiles, and income. The data reports these
+statistics in terms of millions, averaged once per quarter, beginning
+from the third quarter of 1989 to the latest report being the second
+quarter of 2026. We selected two groups to determine a changing wealth
+gap and running them against three categories, net worth, assets, and
+liabilities. We described the wealth gap in terms of ratios from 1990 to
+2025. Our findings show that : ...
 
 ## Introduction
 
@@ -50,6 +73,23 @@ of government spending to potentially provide assistance to those in a
 lower income bracket to have a better opportunity to get the education
 they need for themselves and, if in families, their children.
 
+Current Revision of Introduction (Draft 1):
+
+According to *source* *claim*. There is no doubt that a wealth gap
+exists. However, our team sought to narrow down places of the wealth
+gap, specifically to two categories, race and education, to answer our
+question "Is the gap growing larger or shrinking? By how much?". Our
+plan to test this question is by running race and education against
+three variables collected from the DFA Race and Education datasets. The
+three variables we chose to measure wealth are net worth, assets, and
+liabilities. We will then run hypothesis tests to determine if each
+financial measure of wealth is statistically significant in explaining
+the size of the wealth gap over time. We believe conducting an
+investigation into this topic will help determine future research into
+the "why" of this topic and serve as a baseline/reference for other data
+collection and tests. It will also help potentially assist in the
+allocation of government funds to the groups who are underfunded.
+
 ## Executive Summary
 
 - The project examines differences in household wealth and other
@@ -65,6 +105,27 @@ they need for themselves and, if in families, their children.
 - Further analysis is required to determine which factors may contribute
   to observed wealth differences and weather education can help explain
   the racial wealth gap
+
+Revision of Executive Summary (Draft 1):
+
+- The main objective of the project is to investigate a potential
+  growing wealth gap in race and education through net worth, assets,
+  and liabilities.
+
+- Data was collected from the Federal Reserve Survey of DFA and SCF.
+
+- Data was processed into single years by averaging, converted from
+  millions of dollars into single dollars, then converted into ratios
+  for testing and plotting.
+
+- Preliminary visualizations compared net worth, assets, and liabilities
+  in terms of ratios to observe wealth differences between different
+  groups of race and education levels to then potentially determine a
+  changing wealth gap over time.
+
+- (input if findings are statistically significant)
+
+- (input conclusion)
 
 ## Data
 
@@ -93,6 +154,47 @@ Some College, and College Degree, as according to both the DFA and SCF.
 These variables are meant to give us an expectation of what we will find
 once we find deeper relationships between race and educational
 accesibility.
+
+Data Revision (Draft 1):
+
+The data that was used for this project originates from the United
+States Federal Reserve Survey of Distributional Financial Accounts and
+Survey of Consumer Finances. Each was retrieved as a zip file from the
+Federal Reserve site. The zip files contain data organized into groups,
+each containing the same financial measures. Groups include race,
+education level, age, generation, wealth percentiles, and income.
+Financial measures include assets, real estate, net worth, loan assets,
+liabilities, and 24 other variables. For this project, we chose race and
+education level as our baseline. The race and education datasets both
+have 4 levels to define each set. The race dataset describes White,
+Black, Hispanic, and Other as its races. The education dataset describes
+No High School, High School, Some College, and College as its
+educational levels. Each variable is reported in quarters beginning in
+the 3nd quarter of 1989 up to the most recent report being made in the
+2nd quarter of 2026 as of this project. For each cateogorical level, one
+quarter is reported. This makes the total number of quarters reported
+being 592 for each dataset. All financial measures are averaged and
+reported in millions. The Survey of Distributional Financial Accounts
+are not adjusted for inflation.
+
+Before we were able to begin plotting relationships, we needed to filter
+out the data first. Processing began by averaging each year's quarters
+into a single entry. For this to work, each year must have reported the
+complete 4 quarters. Therefore years 1989 and 2026 had to be dropped
+from the dataset as they did not report all 4 quarters. After completing
+this function, the original units had to be converted from millions of
+dollars into something interpretive. In this case, we converted from
+millions to single dollars. We did this by taking the total number
+reported per financial class and multiplying by 1,000,000, then dividing
+by number of households per observation. From there, we extracted the
+three measures of wealth we declared, which are net worth, assets, and
+liabilities. This gave us a table of financial measures per household
+
+```{r echo = FALSE}
+
+```
+
+While we were able to leave it as just averaged per h
 
 ## Visualization
 
@@ -164,9 +266,22 @@ Siya: Created the files and work flow of the project, initial data
 cleaning, created data visualization functions and applied them, also
 worked on the final report and readme.txt
 
-Diego: - Completed processing functions - Declared variables for data
-processing into 02_Data_Processing.Rmd (not imported into
-.02_Data_Processing.Rmd)
+Diego:
+
+- Created functions for Data Processing and Cleaning, found in
+  03_funct_Processing.R file.
+
+<!-- -->
+
+- Processed DFA data into averages and ratios
+
+<!-- -->
+
+- Wrote Data and Introduction portion of the final report
+
+- Wrote parts of the Abstract and Executive Summary
+
+- Wrote 21_Data_Processing.Rmd
 
 Mateo: - Worked on the data visualization - Wrote parts of the
 README.txt and the FinalReport.Rmd files
