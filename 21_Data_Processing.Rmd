@@ -29,7 +29,7 @@ Is there a racial wealth gap? If so, can the racial wealth gap be explained by e
 ```{r Fuctions Import}
 # Begin Diego's Code:
 
-# Import reusable functions here from R file here:
+# Import reusable functions from R file here:
 
 source("03_funct_Processing.R")
 
@@ -72,10 +72,6 @@ annualEduAvgPerHousehold <- dataEntryRename(annualEduAvgPerHousehold, "Education
                                             , "NoHS", "No High School")
 annualEduAvgPerHousehold <- dataEntryRename(annualEduAvgPerHousehold, "Education Level"
                                             , "SomeCollege", "Some College")
-
-#Final Processed Sets:
-View(annualAvgPerHousehold)
-View(annualEduAvgPerHousehold)
 
 ```
 
@@ -158,8 +154,6 @@ liabSmCollege <- showX(annualEduAvgPerHousehold, "Some College", "Liabilities")
 liabCollege <- showX(annualEduAvgPerHousehold, "College", "Liabilities")
 
 
-
-
 ```
 
 ### Ratios (Race)
@@ -223,8 +217,6 @@ liabWhiteOther <- renameColumn(liabWhiteOther,
                                  c("Primary_Race", "Secondary_Race"), 
                                  c("White", "Other"))
 
-# code above remains untested. will test soon *
-
 # Ratios between other groups may be tested by inputting different race arguments
 ```
 
@@ -278,9 +270,31 @@ assetsCollegeSmCollege <- renameColumn(assetsCollegeSmCollege,
                                    c("Primary_Education_Level", "Secondary_Education_Level"),
                                    c("College", "Some College"))
 
+# Ratio of college education vs other education levels by liabilities
+liabCollegeNoHs <- calculateEduRatio(annualEduAvgPerHousehold, 
+                                       "College", "No High School", 
+                                       "Liabilities")
+liabCollegeNoHs <- renameColumn(liabCollegeNoHs, 
+                                  c("Primary_Education_Level", "Secondary_Education_Level"),
+                                  c("College", "No High School")) 
+
+liabCollegeHs <- calculateEduRatio(annualEduAvgPerHousehold, 
+                                     "College", "High School", 
+                                     "Liabilities")
+liabCollegeHs <- renameColumn(liabCollegeHs, 
+                                c("Primary_Education_Level", "Secondary_Education_Level"),
+                                c("College", "High School"))
 
 
-# code above remains untested. will test soon *
+liabCollegeSmCollege <- calculateEduRatio(annualEduAvgPerHousehold, 
+                                            "College", "Some College", 
+                                            "Liabilities")
+liabCollegeSmCollege <- renameColumn(liabCollegeSmCollege, 
+                                       c("Primary_Education_Level", 
+                                         "Secondary_Education_Level"),
+                                       c("College", "Some College"))
+
+
 
 # Ratios between other groups may be tested by inputting different education level arguments
 
@@ -336,6 +350,26 @@ finAssetsCllgDg <- retrieveEduVsOf5Args("College Degree", "Financial Assets")
 
 
 # End Diego's writing and code
+```
+
+## Saving Variables into 22_DataSaving.RData
+
+```{r}
+save(annualAvgPerHousehold, annualEduAvgPerHousehold, 
+     nwWhite, nwBlack, nwHispanic, nwOther,
+     assetsWhite, assetsBlack, assetsHispanic, assetsOther,
+     liabWhite, liabBlack, liabHispanic, liabOther,
+     nwCollege, nwSmCollege, nwHs, nwNoHs,
+     assetsCollege, assetsSmCollege, assetsHs, assetsNoHs,
+     liabCollege, liabSmCollege, liabHs, liabNoHs,
+     #ratios begin here
+     nwWhiteBlack, nwWhiteHispanic, nwWhiteOther,
+     assetsWhiteBlack, assetsWhiteHispanic, assetsWhiteOther,
+     liabWhiteBlack, liabWhiteHispanic, liabWhiteOther,
+     nwCollegeSmCollege, nwCollegeHs, nwCollegeNoHs,
+     assetsCollegeSmCollege, assetsCollegeHs, assetsCollegeNoHs,
+     liabCollegeSmCollege, liabCollegeHs, liabCollegeNoHs,
+     file = "Data/Processed/22_DataSaving.RData")
 ```
 
 saving the processed data into a new environment
@@ -406,4 +440,9 @@ all_ratios <- rbind(white_black_ratio [, c("Year", "Ratio", "Group")], white_his
 names(all_ratios)[2] <- "Value"
 
 # standardizing the names 
+
+
+install.packages("gt")
+library(gt)
+
 ```

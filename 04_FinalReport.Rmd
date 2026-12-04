@@ -14,112 +14,76 @@ editor_options:
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-```{r echo = FALSE}
+```{r echo = FALSE, include=FALSE}
 source("03_funct_Processing.R")
+source("00_requirements.R")
+load("Data/Processed/22_DataSaving.RData")
 ```
 
 ## Abstract
 
-Our team's research question aims to determine a general relationship
-between educational accessibility and the racial wealth gap in recent
-years. Using data from the Federal Reserve Board's Survey of Consumer
-Finances(SCF) and Distributional Financial Accounts (DFA). we examine
-financial measure across racial groups and educational attainment
-levels. Our preliminary analysis uses data cleaning, processing,
-descriptive statistics, and visualizations, including boxplots and
-time-series plots. The visualizations allow us to compare differences in
-net worth, income, assets, retirement account values, liabilities, and
-debt across demographic group. Since we have a race-based and a
-education-based datasets which provide separate group-level summaries,
-they do not directly establish a corealation. Further analysis and more
-detailed data would be necessary to investigate this relationship
+Current Revision of Abstract (Draft 2) :
 
-Current Revision of Abstract (Draft 1):
-
-In the United States, it is clear that there is a wealth gap. However,
-our team wants to investigate whether that wealth gap has been
-increasing or decreasing, as we believe this to be a growing issue with
-recent news. The data we selected for this project originates from the
-Federal Reserve Board's Survey of Distributional Financial Accounts and
-Survey of Consumer Finances. The Survey of Distributional Financial
-Accounts describes macro wealth totals across age, generation, education
-level, race, wealth percentiles, and income. The data reports these
-statistics in terms of millions, averaged once per quarter, beginning
-from the third quarter of 1989 to the latest report being the second
-quarter of 2026. We selected two groups to determine a changing wealth
-gap and running them against three categories, net worth, assets, and
-liabilities. We described the wealth gap in terms of ratios from 1990 to
-2025. Our findings show that : ...
+In the United States, it is clear that a wealth gap does exist between
+varying demographics. We as a team would like to invenstigate further
+into this relationship and identify what specifically may enlargen or
+shrink these gaps over time. The goal that our team seeks to accomplish
+is to identify a potential relationship between varying demographics and
+our selected financial measurements. The data we selected for our
+project originates from the Federal Reserve's Survey of Distributional
+Financial Accounts and Survey of Consumer finances. The Survey of
+Distributional Financial Accounts describes microeconomic categories
+across demographics including age, generation, educational level, race,
+wealth percentiles, and income. The groups we have chosen to represent
+our demographics are race and education level. Based on the categories
+reported in the Survey of Distributional Financial Accounts, we chose
+net worth, assets, and liabilities to represent our financial measures.
+We fitted linear regression models to describe the relationships between
+each demographic and financial measurements. Hypothesis testing was then
+conducted to determine which financial measurements are statistically
+significant in determining the wealth gap. Our findings indicate ...
 
 ## Introduction
 
-Wealth enequality is an important economic issue in the United States,
-affecting financial security and access to opportunities. This project
-investigates teh following question;
+Revision of Introduction (Draft 2):
 
-**Is there a racial wealth gap in the Unites States? If so, can
-differences in educational accessibility help explan this gap?**
+According to an article published by [Columbia Law
+School](https://scholarship.law.columbia.edu/faculty_scholarship/4541/),
+"Rapidly rising income and wealth inequality in the United States and
+other Western countries has been commonly identified as an inherent and
+nefarious feature of the capitalist system". Additionally, based on
+initial analysis of the data collected, we have no doubt that a wealth
+gap is present. This has been an issue in the United States for many
+years now, as we also believe this is largely due to capitalism.
+Affordability in areas such as California and New York are among the
+lowest in the nation, with increasing housing prices and costs of
+living. Therefore, our team sought to answer the proposed research
+question "Is the gap enlarging, shrinking or static? If changing, by how
+much?". We want to demonstrate this relationship between varying
+demographics and micro-economic factors provided in the data we have
+collected. We believe this will serve as a reference for future data
+collection and analysis for the coming years, as in the future the
+wealth gap over time may vary in size much more than present day.
+Additionally, this may help the government, specifically the U.S.
+Department of Treasury and related groups, to make informed decisions on
+where to allocate spending in the future.
 
-We examine household wealth and other financial measure across racial
-groups and educational attainment levels. Since education can influence
-employment opportunities, income, long-term financial stability, we aim
-to identify patters between educational attainment and wealth
-
-We believe conducting research into this topic will assist in
-determining future decisions regarding educational needs and allocation
-of government spending to potentially provide assistance to those in a
-lower income bracket to have a better opportunity to get the education
-they need for themselves and, if in families, their children.
-
-Current Revision of Introduction (Draft 1):
-
-According to *source* *claim*. There is no doubt that a wealth gap
-exists. However, our team sought to narrow down places of the wealth
-gap, specifically to two categories, race and education, to answer our
-question "Is the gap growing larger or shrinking? By how much?". Our
-plan to test this question is by running race and education against
-three variables collected from the DFA Race and Education datasets. The
-three variables we chose to measure wealth are net worth, assets, and
-liabilities. We will then run hypothesis tests to determine if each
-financial measure of wealth is statistically significant in explaining
-the size of the wealth gap over time. We believe conducting an
-investigation into this topic will help determine future research into
-the "why" of this topic and serve as a baseline/reference for other data
-collection and tests. It will also help potentially assist in the
-allocation of government funds to the groups who are underfunded.
+Current Revision of Introduction (Final Draft):
 
 ## Executive Summary
-
-- The project examines differences in household wealth and other
-  financial measure across racial groups in the United States
-
-- SCF and DFA data provide complementary information about household
-  finances and distribution of wealth across demographic groups
-
-- Prelimnary Visualizations compare net wroth, income, assets,
-  retirement account values, liabilities and debt across racial groups
-  and educational attainment levels
-
-- Further analysis is required to determine which factors may contribute
-  to observed wealth differences and weather education can help explain
-  the racial wealth gap
-
-Revision of Executive Summary (Draft 1):
 
 - The main objective of the project is to investigate a potential
   growing wealth gap in race and education through net worth, assets,
   and liabilities.
 
-- Data was collected from the Federal Reserve Survey of DFA and SCF.
-
-- Data was processed into single years by averaging, converted from
-  millions of dollars into single dollars, then converted into ratios
-  for testing and plotting.
+- Data was processed into single years by averaging quarters, converted
+  from millions of dollars into average dollars per household, then
+  converted into ratios for testing and plotting.
 
 - Preliminary visualizations compared net worth, assets, and liabilities
-  in terms of ratios to observe wealth differences between different
-  groups of race and education levels to then potentially determine a
-  changing wealth gap over time.
+  in terms of ratios and averages per household to observe wealth
+  differences between different groups of race and education levels to
+  then potentially determine a changing wealth gap over time.
 
 - (input if findings are statistically significant)
 
@@ -127,79 +91,69 @@ Revision of Executive Summary (Draft 1):
 
 ## Data
 
-The data used in this project comes from the United States Federal
-Reserve Board, downloaded from the offical website at
-<https://www.federalreserve.gov/releases/z1/dataviz/dfa/index.html>?
-(DFA) and <https://www.federalreserve.gov/econres/scfindex.htm>? (SCF).
+Data Revision (Draft 2):
 
-The DFA data set contains information from the Distributional Financial
-Accounts, tracked by the Federal Reserve. The SCF data set contains
-information from the Survey of Consumer Finances, collected by the
-Federal Reserve. The downloadable file for both are folders containing
-multiple data sets. The SCF folder contains 31 separate files and the
-DFA folder contains 27 separate files. As part of our projet, we will be
-loading singluar files into the workspace as needed to view the data.
-
-Variables have been constructed with the data that has been provided
-thus far. Our leading factors for determining a racial wealth gap
-include Net worth, Debt, Retirement Account(s) Value, Liabilities, and
-Financial Assets. We then divided this up into each race (Hispanic,
-White, Black, and Other) to then, in the future, continue analyzing such
-trends throughout these variables. Similarly, we use the same factors to
-identify a wealth gap in educational levels too. These educational
-levels are divided into No High School Diploma, High School Diploma,
-Some College, and College Degree, as according to both the DFA and SCF.
-These variables are meant to give us an expectation of what we will find
-once we find deeper relationships between race and educational
-accesibility.
-
-Data Revision (Draft 1):
-
-The data that was used for this project originates from the United
-States Federal Reserve Survey of Distributional Financial Accounts and
-Survey of Consumer Finances. Each was retrieved as a zip file from the
-Federal Reserve site. The zip files contain data organized into groups,
-each containing the same financial measures. Groups include race,
-education level, age, generation, wealth percentiles, and income.
-Financial measures include assets, real estate, net worth, loan assets,
-liabilities, and 24 other variables. For this project, we chose race and
-education level as our baseline. The race and education datasets both
-have 4 levels to define each set. The race dataset describes White,
-Black, Hispanic, and Other as its races. The education dataset describes
-No High School, High School, Some College, and College as its
-educational levels. Each variable is reported in quarters beginning in
-the 3nd quarter of 1989 up to the most recent report being made in the
-2nd quarter of 2026 as of this project. For each cateogorical level, one
-quarter is reported. This makes the total number of quarters reported
-being 592 for each dataset. All financial measures are averaged and
-reported in millions. The Survey of Distributional Financial Accounts
-are not adjusted for inflation.
+The data collected for this project originates from the United States
+Federal Reserve Survey of Distributional Financial Accounts and Survey
+of Consumer Finances. Each were recovered from a zip file that can be
+found at [Survey of Consumer
+Finances](https://www.federalreserve.gov/econres/scfindex.htm){.uri} and
+[Survey of Distributional Financial
+Accounts](https://www.federalreserve.gov/releases/z1/dataviz/dfa/index.html){.uri}.
+Upon examining the file, we found several datasets organized into
+demographic categories which include race, net worth, income,
+generation, age, and education. Each dataset reported the same
+micro-economic factors which include assets, real estate, net worth,
+loan assets, liabilities, and 24 other variables. Each category is
+reported in quarters beginning from the 3rd quarter of 1989 to the most
+recent entry, as of this report, being the 2nd quarter of 2026. Each
+demographic states 4 unique levels such as age group, race group,
+education level, etc. This accumulates to a total of 592 observations in
+each dataset. For the Survey of Distributional Financial Accounts, the
+Federal Reserve reports their values in terms of millions of dollars and
+are averaged between quarters. Each dataset reports a total number of
+households reflecting the reported value for each micro-economic
+category, per quarter reported. For this project, we chose to use the
+race and education level datasets to represent our demographics. As for
+measures of wealth, we selected net worth, assets, and liabilities to
+represent wealth throughout each demographic. Note that the data
+collected is not adjusted for inflation.
 
 Processing began by averaging each year's quarters into a single entry.
-For this to work, each year must have reported the complete 4 quarters.
-Therefore years 1989 and 2026 had to be dropped from the dataset as they
-did not report all 4 quarters. After completing this function, the
-original units had to be converted from millions of dollars into
-something interpretive. In this case, we converted from millions to
-single dollars. We did this by taking the total number reported per
-financial class and multiplying by 1,000,000, then dividing by number of
-households per observation. From there, we extracted the three measures
-of wealth we declared, which are net worth, assets, and liabilities.
-This gave us a table of financial measures per household. We used the
-same process to also process the DFA education dataset.
-
-We further processed this data into ratios. Our primary baseline for the
-race dataset was "White". The primary baseline for the education dataset
-was "College". We then created a ratio for each category, running the
-primary baseline against the other 3 variables for each financial
-measure. This created ratios to make it easier to visualize how far
-apart this gap was between races and education levels. While we are
-aware of the possibility of declaring new baselines and therefore
-creating even more ratio tables, for the simplicity of this project we
-have decided to not go further into that realm of complexity.
+Consequently, since years 1989 and 2026 do not report 4 quarters, we
+deem them incomplete and drop them from our data. After successfully
+averaging each years' quarters into a single entry, we then convert the
+units, originally reported in millions of U.S. dollars, to single U.S.
+dollars by multiplying each category by 1,000,000. This condenses the
+total number of observations down to 144. Finally, by taking the newly
+converted units and dividing by the total number of households reported
+for that year, a table that reports each micro-economic category in
+terms of average number of U.S. dollars per household is created. From
+there, we extract the desired wealth measures net worth, assets, and
+liabilities from the processed set.
 
 ```{r echo = FALSE}
+annualAvgTable <- showX(annualAvgPerHousehold,
+                   rowEntry = "White",
+                   categories = c("Net Worth", "Assets", "Liabilities"))
+gt(tail(annualAvgTable))
+# come back to add names to the table
+```
 
+We further processed the data extracted into ratios to increase
+comprehensibility in the data when plotting and visualizing. Our primary
+baseline for the demographic datasets based on race and education are
+"White" and "College", respectively. This baseline was used to put
+against a second variable, such as "Hispanic" or "No College". A ratio
+was calculated based on the selected wealth measures we defined for each
+year from 1990 to 2025. While we are aware of the possibility of
+declaring new baselines and calculating new unique ratios, for the
+simplicity of this project we have chosen to not go deeper into ratio
+calculations and interpretations.
+
+```{r echo = FALSE}
+gt(nwWhiteBlack)
+# also come back to add names
 ```
 
 ## Visualization
@@ -266,6 +220,10 @@ statistical tests like ANOVA and linear regression to compare and
 examine different wealth variables across racial groups and educational
 levels
 
+## Conclusion
+
+state conclusion here
+
 ## Summary of Individual Contributions
 
 Siya: Created the files and work flow of the project, initial data
@@ -274,20 +232,17 @@ worked on the final report and readme.txt
 
 Diego:
 
-- Created functions for Data Processing and Cleaning, found in
-  03_funct_Processing.R file.
+- Contributed code to:
 
-<!-- -->
+  - 03_funct_Processing.R
 
-- Processed DFA data into averages and ratios
+  - 21_Data_Processing.Rmd
 
-<!-- -->
+  - 04_FinalReport.Rmd\*
 
-- Wrote Data and Introduction portion of the final report
+- Wrote Data portion of the final report
 
-- Wrote parts of the Abstract and Executive Summary
-
-- Wrote 21_Data_Processing.Rmd
+- Wrote parts of the Abstract, Introduction, and Executive Summary
 
 Mateo: - Worked on the data visualization - Wrote parts of the
 README.txt and the FinalReport.Rmd files

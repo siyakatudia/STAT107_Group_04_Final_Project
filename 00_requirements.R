@@ -14,3 +14,8 @@ if (!require(knitr)) {
   install.packages("knitr") 
   library(knitr) 
 }
+
+if(!require(gt)) {
+  install.packages("gt")
+  libary(gt)
+}
