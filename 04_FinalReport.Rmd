@@ -77,9 +77,24 @@ future.
   differences between different groups of race and education levels to
   then potentially determine a changing wealth gap over time.
 
-- (input if findings are statistically significant)
+- Using the summary of the linear modeling, we noted the p-value and 
+  the t-statistic of each ratio. A p-value of less than 0.05 is 
+  generally acceptable to show statistical significance and not random
+  chance. We also looked at the t-statistic compared to a Ho, where
+  Ho is the null hypothesis that there is no widening wealth gap. Most 
+  of the linear modeling had values that showed statistical significance 
+  in having extremely small p-values and a standard deviation in the 
+  t-statistic that allows us to reject the Ho. 
 
-- (input conclusion)
+- Linear regression modeling showed a persistent and statistically 
+  significant widening in the weath gap. We compared the control 
+  variables (college level education and white households) to the 
+  comparison variables and saw similar results. Most of the slopes 
+  for the linear modeling were positive, showing a increasingly widening
+  gap with the numerator (control variables) increasing and the denominator 
+  (comparison variables) decreasing. Due to these observations, we have 
+  conculded that the wealth and asset inequality across both racial and
+  educational levels has grown steadily over time. 
 
 ## Data
 
@@ -211,35 +226,46 @@ groups.
 
 ## Analysis
 
-- For the data visualization, we plan to compare the data more clearly
-  using different types of graphs, such as a histogram or linear plots.
-  We plan to use different values to measure wealth and compare them
-  between races. we also plan on comparing specific years to each other
-  to inspect the wealth gap closer. For the second part of the project,
-  once the data has been processed and cleaned, we will include graphs
-  of educational levels between race categories. As well as use graphs
-  to view current accessibility of higher education to assist in
-  determining future decisions.
+- For the data visualization, we utilized linear plots, box plots, and 
+  linear models to view the data. Box plots were used for direct 
+  comparison between variables. Linear graphs were used to view the 
+  ratios between race or education level categories as compared to each 
+  other. Linear models were used to easily view the comparison ratios. 
+  The linear modeling fits a straight line through the plotted points 
+  of the ratios over the years. 
 
-- For the data visualization, we utilized linear plots, box plots, and linear models to view the data. Box plots were used for direct comparison between variables. Linear graphs were used to view the ratios between race or education level categories as compared to each other. 
-
-- As of now, the data processing functions can use work. For the most
-  part they function under strict conditions, but are working to
-  loosening those restrictions to then be able to work with our given
-  datasets freely. More data is required to come to an accurate
-  conclusion of our research question.
-
-We plan to calculate descriptive statistics, compare wealth trends
-across racial groups and examine differences in financial measure across
-racial groups, and educational attainment. We will also focus on
-completing the visualiazations and calculating numerical summaries and
-statistical tests like ANOVA and linear regression to compare and
-examine different wealth variables across racial groups and educational
-levels
+- The linear analysis is based off of the t-statistic, multiple 
+  R-squared, slope, and p-value. The t-statistic is used to view the 
+  model in comparison to Ho (where Ho is the null hypothesis, where 
+  there is no widening gap between observed variables). Multiple 
+  R-squared is used to compare how much of the movement in the graph is
+  due to change over time and how much movement in the graph is due to 
+  other variables. The polarity of the slope is used to see if the gap 
+  is widening or closing over time. Finally, the p-value is used to 
+  narrow down the data as random chance or as real world change. 
+  Generally, a p-value under 0.05 is accepted. 
 
 ## Conclusion
 
-state conclusion here
+- Using the data from the United States Federal Reserve Survey of 
+  Distributional Financial Accounts and Survey of Consumer Finances, we 
+  have analyzed the racial and educational wealth gaps over the past two 
+  decades. 
+
+  By using linear regression to compare the ratio between the control 
+  variable (White households or College level educaiton) and the compared
+  variable, we can view the trends over time. Overall, most of the linear
+  models reveal a statistically significant widening in the wealth gap for 
+  both racial and educational levels. The net worth and assets of both 
+  racial comparison and educational comparison steadily rose along the 
+  observed years. Although, the racial liabilities linear modeling shows
+  the opposite trend. With a negative slope, the ratio of white/black 
+  household liabilities shows that White households are taking on more
+  debt when compared to Black households, which is what leads to a 
+  smaller ratio over time. This, however, does not disprove the widening
+  wealth gap, as the assets still show a positive slope. Which shows that 
+  overall, White households still make more money, even if they have recently
+  been taking on more debt.
 
 ## Summary of Individual Contributions
 
@@ -261,8 +287,12 @@ Diego:
 
 - Wrote parts of the Abstract, Introduction, and Executive Summary
 
-Mateo: - Worked on the data visualization - Wrote parts of the
-README.txt and the FinalReport.Rmd files
+Mateo: 
+- Created boxplots and linear modeling functions
+
+- Applied linear regression models and interpreted the data
+
+- Wrote Analysis, Conclusion, and parts of the Excecutive Summary on the final report
 
 GitHub Repository Link:
 <https://github.com/siyakatudia/STAT107_Group_04_Final_Project>
