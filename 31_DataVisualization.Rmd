@@ -163,8 +163,6 @@ liabilities_education <- bind_rows(`No High School Diploma` = prepare_plot_data(
 plot_group_trend(liabilities_education, "Liabilities Over Time by Education Level", "Liabilities", "Education Level")
 ```
 
-### Log Scale Plot
-
 ## Annual Average House hold net worth by race
 
 ```{r}
@@ -240,23 +238,13 @@ This ratio measures liabilities relative to net worth at the aggregated racial- 
 
 # Linear Modeling:
 
-### To further view the ratios between races and education levels, we have utilized linear modeling. By fitting the ratio into a linear regression model, comparing each ratio over the years, we can view the long term trends easier. Each graph follows the ratios, with White (or College level education) on the numerator, and the compared race or college level on the denominator.
+To further view the ratios between races and education levels, we have utilized linear modeling. By fitting the ratio into a linear regression model, comparing each ratio over the years, we can view the long term trends easier. Each graph follows the ratios, with White (or College level education) on the numerator, and the compared race or college level on the denominator.
 
-The models use year as the explanatory varaible and the relevant ratio as the response variable.
+The models use year as the explanatory variable and the relevant ratio as the response variable.
 
 The slope tests weather there is a linear trend in the ratio over time. This null hypothesis is that the slope is 0
 
 A positive slop indicates an increasing ratio, whereas a negative slope indicates a decreasing ratio. The p-value is used to assess evidence against the null hypothesis
-
-### The listed values are what we used to derive the accuracy of the data used and to view if there are any linear trends within the ratios.
-
-### Multiple R-squared: states the percentage of variation in graph due to change in time. this helps us see how much of the change in ratios is due to actual changes in the economy or view inequality versus how much of the change is simply due to general change over time.
-
-### t-statistic: the t-statistic states how many standard deviations away from Ho the observed value would be. here, Ho is the hypothesis that there is no change in the ratio between the two observed variables.
-
-### Slope: the slope is mainly viewed on a positive or negative basis, with a positive slope showing an increasing gap that favors the two base variables (White households or College level education), and a negative slope showing a decrease in the gap. for the example of liabilities: a decrease in the gap could either mean a decrease in white or college level liabilities, or an increase in the compared variables liabilities. our linear tests do not specifiy which scenario is true.
-
-### P-value: the p-value is used to check for evidence, if the null hypothesis is true ornot, A p values of lower than 0.05 means there isn't enough evidence to accept null hypothesis  .
 
 ## Net Worth Ratios Between Racial Groups 
 
