@@ -17,5 +17,5 @@ if (!require(knitr)) {
 
 if(!require(gt)) {
   install.packages("gt")
-  libary(gt)
+  library(gt)
 }
