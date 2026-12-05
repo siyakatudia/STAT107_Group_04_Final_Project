@@ -438,12 +438,7 @@ but the observed ratio has been close to 4.6 since about 2008 (Figure
     evidence of a trend. The values are nominal group averages, and the
     race and education datasets are separate summaries that do not link
     a household's race, education, and wealth. We therefore cannot
-    conclude that education explains the racial wealth gap. Future work
-    should use household-level data containing race, education, and
-    wealth together, such as SCF microdata, to estimate the racial gap
-    before and after accounting for education. It could also use
-    medians, adjust for inflation, and allow the trend to change over
-    time, for example around 2008.
+    conclude that education explains the racial wealth gap.
 
 ## Summary of Individual Contributions
 
