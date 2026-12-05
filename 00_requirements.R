@@ -19,3 +19,15 @@ if(!require(gt)) {
   install.packages("gt")
   library(gt)
 }
+
+if(!require(tinytex)) {
+  install.packages("tinytex")
+  library(tinytex)
+}
+
+if(!require(magrittr)) {
+  install.packages("magrittr")
+  library(magrittr)
+}
+
+

@@ -20,6 +20,18 @@ knitr::opts_chunk$set(echo = TRUE)
 source("03_funct_Processing.R")
 source("00_requirements.R")
 load("Data/Processed/22_DataSaving.RData")
+
+# Refuses to knit if we dont add the variable first.
+library(gt)
+annualAvgPerHousehold <- dfaRetrieveAnnualAvgPerHousehold(dfa_levels_detail)
+oldColVec <- c("Category", "Net.worth")
+newColVec <- c("Race", "Net Worth")
+annualAvgPerHousehold <- renameColumn(annualAvgPerHousehold, oldColVec, newColVec)
+nwWhiteBlack <- calculateRaceRatio(annualAvgPerHousehold, "White", "Black", "Net Worth")
+nwWhiteBlack <- renameColumn(nwWhiteBlack, 
+                             c("Primary_Race", "Secondary_Race"), 
+                             c("White", "Black"))
+
 ```
 
 ## Abstract
@@ -173,16 +185,12 @@ gt(tail(annualAvgTable)) %>%
   tab_options(
     table.width = pct(100),
     data_row.padding = px(10),
-    latex.tbl.pos = "H",
+    latex.tbl.pos = "H"
   ) %>%
   tab_header(
     title = "Head of Average Wealth Measure per White Household in USD",
-    subtitle = "2025 - 2026"
+    subtitle = "2020 - 2025"
   )
-
-
-
-
 
 ```
 
@@ -209,6 +217,7 @@ gt(tail(nwWhiteBlack)) %>%
     title = "Head of White v.s Black Households: Net Worth in USD",
     subtitle = "2020 - 2025"
   )
+
 
 ```
 
@@ -255,30 +264,30 @@ groups.
 ![](images/Screenshot%202026-11-06%20at%2018.06.37.png){width="70%"}
 
 Figure 6: This figure shows the ratio of average household net worth of
-Whilte households against that of Black, Hispanic, and other households
+White households against that of Black, Hispanic, and other households
 from 1990 to 2025. The ratio is above 1 for every group in every year.
 
-![](figure/Relative%20racial%20wealth%20gap%20over%20time.){width="47%"}
+![](figure/Relative%20Racial%20Wealth%20Gap%20Over%20Time.png){width="70%"}
 
 Figure 7: This figure shows the ratio of average household net worth of
 College degree households against that of HighSchool, No High School,
-and SomeCollege households from 1990 to 2025.A ratio above 1 shows that
+and SomeCollege households from 1990 to 2025. A ratio above 1 shows that
 the average household net worth estimate for College Degree households
 is higher than the comparison education group, and an increasing ratio
 indicates that the difference is growing over time.
 
-![](figure/Relative%20net%20worth%20by%20education%20level%20over%20time){width="70%"}
+![](figure/Relative%20Net%20Worth%20By%20Education%20Level%20Over%20Time.png){width="70%"}
 
 Figure 8: This ratio measures liabilities relative to assets at the
 aggregated racial-group level and is not an interpretation of any
 individual's debt. White households have the lowest ratio in every year,
 
-![](figure/Liabilities-to-Assets%20Ratio%20Over%20Time%20by%20Race){width="70%"}
+![](figure/Liabilities-to-Assets%20Ratio%20Over%20Time%20by%20Race.png){width="70%"}
 
 To sum up, the visualizations suggest that a racial wealth gap exists
 and that the gaps by education are just as wide. This also suggest that
-the gap does not chnage smoothly, the White/Hispanic and College/No High
-Schol ratio rise and fall over time, this matters for how the linear
+the gap does not change smoothly, the White/Hispanic and College/No High
+School ratio rise and fall over time, this matters for how the linear
 models in the next section should be read
 
 ## Analysis
@@ -296,12 +305,12 @@ models in the next section should be read
 - For each ratio we fitted a simple linear regression of the ratio on
   year, ratio = $$\beta_0 + \beta_1 *year + error$$ . We fit 15 models
 
-  : net worth, assets and liabilities ratio for White versus Black,
+  : Net Worth, Assets and Liabilities ratio for White versus Black,
   Hispanic, and Other Households, and net worth and asset ratios for
   College Degree households vs No High School, High School and Some
   College Households. The null hypothesis for each model is
   $$H_0:\beta_1 = 0$$ (no linear change in the ratio over time), tested
-  against the two sided alteranative that \$\$\$\\beta_1 \$ is not 0
+  against the two sided alternative that \$\$\$\\beta_1 \$ is not 0
 
 - The analysis is based off of the t-statistic, multiple R-squared,
   slope, and p-value of each model. The t-statistic is used to view the
@@ -403,7 +412,7 @@ but the observed ratio has been close to 4.6 since about 2008 (Figure
 - Using the data from the United States Federal Reserve Survey of
   Distributional Financial Accounts and Survey of Consumer Finances, we
   have analyzed the racial and educational wealth gaps over the since
-  1990.
+  1900.
 
   By using linear regression to compare the ratio between the control
   variable (White households or College level education) and the
@@ -431,7 +440,7 @@ but the observed ratio has been close to 4.6 since about 2008 (Figure
   The White/Hispanic and College/No High School ratios rose and fell
   over the period rather than increasing steadily, so their linear
   slopes describe overall direction, not the path taken. The annual data
-  are likely autocorrelated, so the p-values should be read as
+  are likely auto-correlated, so the p-values should be read as
   descriptive evidence of a trend. The values are nominal group
   averages, and the race and education datasets are separate summaries
   that do not link a household's race, education, and wealth. We
