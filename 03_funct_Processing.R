@@ -8,6 +8,8 @@ scf_education_mean <- read.csv("Data/Raw/SCF/interactive_bulletin_charts_edcl_me
 
 #Diego's code:
 
+# takes in dataset, looks for column name requested,
+# then renames the requested column to the desired new column name
 renameColumn <- function(dataset, nameOfCol, toRenameVec) {
   if (all(nameOfCol %in% names(dataset)) && (length(nameOfCol) == length(toRenameVec))) {
     names(dataset)[match(nameOfCol, names(dataset))] <- toRenameVec
@@ -18,6 +20,9 @@ renameColumn <- function(dataset, nameOfCol, toRenameVec) {
   }
 }
 
+# takes in dataset, then a column argument to identify which column the entry
+# name comes from. Then, the old entry name is inputted, followed by the desired 
+# name to replace the old entry name with
 dataEntryRename <- function(data, column, oldEntryName, newEntryName) {
   if (!(column %in% names(data))) {
     stop("Enter valid column name to modify entries of.")
@@ -41,27 +46,11 @@ dataEntryRename <- function(data, column, oldEntryName, newEntryName) {
 }
 
 
-# This function will be used to further filter by race in the following functions *
-dfaRetrieveQuartersPerYearAvg <- function (data) {
-    yrsOnly <- substring(data$Date, 1, 4)
-    
-    numYrsConv <- as.numeric(yrsOnly)
-    
-    logVecMin <- (numYrsConv >= 1990)
-    logVecMax <- (numYrsConv <= 2025)
-    logVecRange <- (logVecMin & logVecMax)
-    filteredData <- data[logVecRange, ]
-    filteredData$Date <- numYrsConv[logVecRange]
-    
-
-    
-    qYearsFiltered <- aggregate(. ~ Date + Category, data = filteredData, FUN = mean)
-    
-    return (qYearsFiltered)
-    
-}
 
 # nominal dollars (not adjusted for inflation)
+# Averages each year's quarters into a single year
+# drops 1989 and 2026
+# continues to calculate average dollars per household for each category
 dfaRetrieveAnnualAvgPerHousehold <- function(data) {
   yrsOnly <- substring(data$Date, 1, 4)
   numYrsConv <- as.numeric(yrsOnly)
@@ -86,7 +75,8 @@ dfaRetrieveAnnualAvgPerHousehold <- function(data) {
 }
 
 
-
+# calculates ratios based on a primary baseline and secondary argument
+# then takes financial measure and outputs ratios as a new column
 calculateRaceRatio <- function(data, primRace, secRace, category) {
   if (primRace == secRace) {
     stop ("Enter two unique race categories from your data set")
@@ -117,6 +107,8 @@ calculateRaceRatio <- function(data, primRace, secRace, category) {
 }
 
 
+# same concept as previous function, but with the education tables instead.
+
 calculateEduRatio <- function(data, primEdu, secEdu, category) {
   if (primEdu == secEdu) {
     stop ("Enter two unique education levels from your data set")
@@ -146,6 +138,11 @@ calculateEduRatio <- function(data, primEdu, secEdu, category) {
   return (newData)
 }
 
+
+# shows specific columns and entries if reuqested. for example, if we wanted
+# to only show entries from people who have gone to college and net worth,
+# the arguments would be the processed edu table, the row entry "College", and
+# the category "Net Worth"
 showX <- function(data, rowEntry = NULL, categories) {
   if (!is.null(rowEntry) && !(rowEntry %in% data[[2]])) {
     stop("Enter a valid row entry from your data set")
@@ -164,25 +161,6 @@ showX <- function(data, rowEntry = NULL, categories) {
   
   return (shownData)
   
-}
-
-
-# Function will work similar to DFA functions, where it will retrieve a given category
-# while keeping year and race in the table (simply removing every other column but year, race, and 
-# given category)
-scfYRCatSelection <- function (data, givenColName) { # *
-  # ^^ (means scf Year-Race Category Selection)
-  if (givenColName %in% names(data)) {
-    data <- scfPrefixRemovable(data) # am aware that function is called with each call of this function (calls to filter again)
-    raceCol <- data[[2]] #<- column location of "Category"
-    yearCol <- data[[1]] # <- column location of "year"
-    chosenCat <- data[[givenColName]]
-  
-    newData <- data.frame(Year = yearCol, Category = raceCol, Value = chosenCat) #can be renamed with renameColumn func
-    return(newData)
-  } else {
-    stop("Enter valid column name argument (From your data column names)")
-  }
 }
 
 
