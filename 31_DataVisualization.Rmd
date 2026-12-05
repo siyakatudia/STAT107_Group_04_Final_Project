@@ -190,8 +190,6 @@ edu_networth_plot <- plot_group_trend(edu_plot_data, "Avergae Household Net Wort
 edu_networth_plot
 ```
 
-## 
-
 # Ratio plots
 
 ## Racial Net Worth Plots
@@ -217,7 +215,7 @@ education_networth_ratio_plot
 
 A ratio above 1, shows that the average household net worth estimate for individuals with a college degree is higher than the comparison education group. An increasing ratio indicates that the difference is growing over time
 
-## Liabilities to assets Ratios by race 
+## Liabilities to assets Ratios by race
 
 ```{r}
 liabilities_assets_ratio_plot <- plot_group_trend(liabilities_assets_ratio, "Liabilities-to-Assets Ratio Over Time by Race", "Liabilities / Assets", "Race")
@@ -226,7 +224,7 @@ liabilities_assets_ratio_plot
 
 This ratio measures liabilities relative to assets at the aggregated racial- group level. this is not an interpretation of individual debt percentage
 
-## Liabilities to Net Worth Ratios by race 
+## Liabilities to Net Worth Ratios by race
 
 ```{r}
 liabilities_networth_ratio_plot <- plot_group_trend(liabilities_networth_ratio, "Liabilities to Net Worth Ratio by Race", "Liabilities / Net Worth")
@@ -246,7 +244,7 @@ The slope tests weather there is a linear trend in the ratio over time. This nul
 
 A positive slop indicates an increasing ratio, whereas a negative slope indicates a decreasing ratio. The p-value is used to assess evidence against the null hypothesis
 
-## Net Worth Ratios Between Racial Groups 
+## Net Worth Ratios Between Racial Groups
 
 ```{r}
 # Viewing the Ratio of Net Worth between White and Black Households:
@@ -503,7 +501,7 @@ summary(linear_model_assets_college_sm)
 # P-value: 1.25e-15
 ```
 
-# Interpretation and Limitations 
+# Interpretation and Limitations
 
 The linear models above test whether each ratio has linear trend over time. They do not test wheather the group's average values are statistically different from one in a particular year
 

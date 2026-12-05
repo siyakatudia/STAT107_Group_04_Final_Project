@@ -440,7 +440,7 @@ names(all_ratios)[2] <- "Value"
 
 ```
 
-### Calculating education ratios 
+### Calculating education ratios
 
 ```{r}
 coll_nhs_ratio <- calculateRatio(annual_edu_networth, "College", "NoHS")
@@ -460,7 +460,7 @@ all_edu_ratios <- rbind(coll_nhs_ratio[, c("Year", "Ratio", "Group")], coll_hs_r
 names(all_edu_ratios)[2] <- "Value"
 ```
 
-### Calculating Liabilities/Assets Ratio 
+### Calculating Liabilities/Assets Ratio
 
 ```{r}
 annual_race_financial <- dfaRetrieveAnnualAvgPerHousehold(dfa_levels_detail)
@@ -471,7 +471,7 @@ liabilities_assets_ratio <- data.frame(Year = annual_race_financial$Date, Group 
 
 ```
 
-### Calculating Liabilities/Net Worth Ratio 
+### Calculating Liabilities/Net Worth Ratio
 
 ```{r}
 annual_race_financial$LN_Ratio <- annual_race_financial$Liabilities / annual_race_financial$Net.worth

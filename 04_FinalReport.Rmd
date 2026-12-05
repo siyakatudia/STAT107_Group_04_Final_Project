@@ -20,8 +20,6 @@ knitr::opts_chunk$set(echo = TRUE)
 source("03_funct_Processing.R")
 source("00_requirements.R")
 load("Data/Processed/22_DataSaving.RData")
-annualAvgPerHousehold <- dfaRetrieveAnnualAvgPerHousehold(dfa_levels_detail)
-
 ```
 
 ## Abstract
@@ -29,74 +27,101 @@ annualAvgPerHousehold <- dfaRetrieveAnnualAvgPerHousehold(dfa_levels_detail)
 In the United States, it is clear that a wealth gap does exist between
 varying demographics. Our team proposed to investigate further into this
 relationship and identify what specifically may enlarge or shrink these
-gaps over time. The goal that we seek to accomplish is to identify a
-potential relationship between varying demographics and our selected
-financial measurements. These relationships represent wealth between
-groups. The data we selected for our project originates from the Federal
-Reserve's Survey of Distributional Financial Accounts and Survey of
-Consumer finances. The Survey of Distributional Financial Accounts
-describes micro-economic categories across demographics including age,
-generation, educational level, race, wealth percentiles, and income. The
-groups we have chosen to represent our demographics are race and
-education level. Based on the categories reported in the Survey of
-Distributional Financial Accounts, we chose net worth, assets, and
-liabilities to represent our financial measures. We fitted linear
-regression models to describe the relationships between each demographic
-and financial measurements. Hypothesis testing was then conducted to
-determine which financial measurements are statistically significant in
-determining the wealth gap. Our findings indicate
+gaps over time and by how much. The goal that we seek to accomplish is
+to identify a potential relationship between varying demographics and
+our selected financial measurements. These relationships represent
+wealth between groups. The data we used is from the Federal Reserve's
+Survey of Distributional Financial Accounts (DFA) and Survey of Consumer
+Finances(SCF). to compare groups by race and liabilities. For each year
+from 1990 to 2025, w calculated the ratio of average household wealth in
+a baseline group (White Households or College Degree Households) to that
+of a each compariosn group, and we fitted linear regression of each
+ratio on year to test weather the gap chnaged over time. Our findings
+indicate that the net worth and asset ratios increased significantly for
+every comparisons, meaning the gaps widened, The largest gap was between
+College Degree households and Households without a High School diploma,
+by 2025 the former held 11 times the net worth than the latter.
+Liabilities ratios did not widen consistently, because the race
+education data are separate group level summaries we cannot conclude
+that education explain racial wealth gap
 
 ## Introduction
 
-Based on initial analysis of the data we collected, we have no doubt
-that a wealth gap is present between demographics. This has been an
-issue in the United States for many years now, as we also believe this
-is largely due to capitalism. Are the wealthy families of the U.S.
-growing wealthier? Therefore, our team sought to answer the proposed
-research question "Is the gap between demographics enlarging, shrinking
-or remaining the same? If changing, by how much?". We want to
-demonstrate this relationship between varying demographics and
-micro-economic factors provided in the data we have collected. We
-believe this will serve as a reference for future data collection and
-analysis for the coming years, as in the future the wealth gap over time
-may vary in size much more than present day. Additionally, this may help
-the government, specifically the U.S. Department of Treasury and related
-groups, to make informed decisions on where to allocate spending in the
-future.
+In the United States, wealth, meaning what a household owns minus what
+it owes, is distributed unequally across demographic groups. Wealth
+matters in the long run economic security because it can be passed down,
+borrowed against, and used to absorb financial shocks. Based on initial
+analysis of the data we collected, we have no doubt that a wealth gap is
+present between demographics. This has been an issue in the United
+States for many years now, as we also believe this is largely due to
+capitalism. Are the wealthy families of the U.S. growing wealthier?
+Therefore, our team sought to answer the proposed research question "Is
+the gap between demographics enlarging, shrinking or remaining the same?
+If changing, by how much?". We want to demonstrate this relationship
+between varying demographics and micro-economic factors provided in the
+data we have collected. We believe this will serve as a reference for
+future data collection and analysis for the coming years, as in the
+future the wealth gap over time may vary in size much more than present
+day. Additionally, this may help the government, specifically the U.S.
+Department of Treasury and related groups, to make informed decisions on
+where to allocate spending in the future.
+
+We divided households in two ways, by race and by education level, and
+measure wealth in three ways: net worth, assets, and liabilities. For
+each measure, we form a ratio of the average household wealth of a
+baseline group (White households for race, College Degree households for
+education) to that of each comparison group. A ratio of 1 would mean the
+two groups hold equal wealth, and a ratio above 1 means the baseline
+group holds more. If a ratio rises over time, the baseline group's
+wealth is growing faster than the comparison group's, so the relative
+gap is widening; if it falls, the gap is narrowing. We test for such
+changes by fitting a linear regression of each ratio on year. Our
+approach is therefore a hypothesis test about trends over time rather
+than a prediction model.
+
+We study race and education side by side because education is often
+proposed as a route to greater economic security. So comparing the size
+and direction of the two gaps over the same period should provide useful
+insights. However, the race and education datasets are separate
+group-level summaries and do not link a household's race, education, and
+wealth. We therefore describe and compare the two kinds of gaps, but we
+do not test whether education explains the racial wealth gap.
 
 ## Executive Summary
 
-- The main objective of the project is to investigate a potential
-  growing wealth gap in race and education through net worth, assets,
-  and liabilities.
+-   The main objective of the project is to investigate a potential
+    growing wealth gap in race and education through net worth, assets,
+    and liabilities.
 
-- Data was processed into single years by averaging quarters, converted
-  from millions of dollars into average dollars per household, then
-  converted into ratios for testing and plotting.
+-   Data was processed into single years by averaging quarters,
+    converted from millions of dollars into average dollars per
+    household, then converted into ratios for testing and plotting.
 
-- Preliminary visualizations compared net worth, assets, and liabilities
-  in terms of ratios and averages per household to observe wealth
-  differences between different groups of race and education levels to
-  then potentially determine a changing wealth gap over time.
+-   Preliminary visualizations compared net worth, assets, and
+    liabilities in terms of ratios and averages per household to observe
+    wealth differences between different groups of race and education
+    levels to then potentially determine a changing wealth gap over
+    time.
 
-- Using the summary of the linear modeling, we noted the p-value and the
-  t-statistic of each ratio. A p-value of less than 0.05 is generally
-  acceptable to show statistical significance and not random chance. We
-  also looked at the t-statistic compared to a Ho, where Ho is the null
-  hypothesis that there is no widening wealth gap. Most of the linear
-  modeling had values that showed statistical significance in having
-  extremely small p-values and a standard deviation in the t-statistic
-  that allows us to reject the Ho.
+-   Using the summary of the linear modeling, we noted the p-value and
+    the t-statistic of each ratio. A p-value of less than 0.05 is
+    generally acceptable to show statistical significance and not random
+    chance. We also looked at the t-statistic compared to a Ho, where Ho
+    is the null hypothesis that there is no widening wealth gap. Most of
+    the linear modeling had values that showed statistical significance
+    in having extremely small p-values and large t-statistics that
+    allows us to reject the Ho.
 
-- Linear regression modeling showed a persistent and statistically
-  significant widening in the weath gap. We compared the control
-  variables (college level education and white households) to the
-  comparison variables and saw similar results. Most of the slopes for
-  the linear modeling were positive, showing a increasingly widening gap
-  with the numerator (control variables) increasing and the denominator
-  (comparison variables) decreasing. Due to these observations, we have
-  conculded that the wealth and asset inequality across both racial and
-  educational levels has grown steadily over time.
+-   Linear regression modeling showed a persistent and statistically
+    significant widening in the wealth gap. We compared the control
+    variables (college level education and white households) to the
+    comparison variables and saw similar results. Most of the slopes for
+    the linear modeling were positive, showing a increasingly widening
+    gap with the numerator (control variables) growing faster than the
+    denominator (comparison variables) decreasing. Due to these
+    observations, we have concluded that the wealth and asset inequality
+    across both racial and educational levels has grown steadily over
+    time.
 
 ## Data
 
@@ -141,7 +166,6 @@ liabilities from the processed set. The following is a sample of the
 data we averaged and converted:
 
 ```{r echo = FALSE}
-
 annualAvgTable <- showX(annualAvgPerHousehold,
                    rowEntry = "White",
                    categories = c("Net Worth", "Assets", "Liabilities"))
@@ -156,6 +180,7 @@ gt(tail(annualAvgTable)) %>%
     title = "Head of Average Wealth Measure per White Household in USD",
     subtitle = "2025 - 2026"
   )
+
 
 
 
@@ -186,7 +211,6 @@ gt(tail(nwWhiteBlack)) %>%
     subtitle = "2020 - 2025"
   )
 
-
 ```
 
 ## Visualization
@@ -194,7 +218,11 @@ gt(tail(nwWhiteBlack)) %>%
 We use visualizations to explore the distribution of financial measures
 across racial groups and educational attainment levels. Boxplots are
 used to compare distributions between groups, while line plots are used
-to examine changes over time.
+to examine changes over time and ratio plots show how large each groups
+advantage is relative to another group. All value are group-level
+averages, not individual households hence the plots show how average
+household wealth estimates vary over time for each group rather than how
+wealth is distributed among individual households.
 
 Figure 1 : In the boxplot, we could see that throughout the years
 analyzed, white people earned more than any other race.
@@ -227,75 +255,222 @@ groups.
 
 ![](images/Screenshot%202026-11-06%20at%2018.06.37.png){width="70%"}
 
+Figure 6: This figure shows the ratio of average household net worth of
+Whilte households against that of Black, Hispanic, and other households
+from 1990 to 2025. The ratio is above 1 for every group in every year.
+
+![](figure/Relative racial wealth gap over time.){width="47%"}
+
+Figure 7: This figure shows the ratio of average household net worth of
+College degree households against that of HighSchool, No High School,
+and SomeCollege households from 1990 to 2025.A ratio above 1 shows that
+the average household net worth estimate for College Degree households
+is higher than the comparison education group, and an increasing ratio
+indicates that the difference is growing over time.
+
+![](figure/Relative net worth by education level over time){width="70%"}
+
+Figure 8: This ratio measures liabilities relative to assets at the
+aggregated racial-group level and is not an interpretation of any
+individual's debt. White households have the lowest ratio in every year,
+
+![](figure/Liabilities-to-Assets Ratio Over Time by Race){width="70%"}
+
+To sum up, the visualizations suggest that a racial wealth gap exists
+and that the gaps by education are just as wide. This also suggest that
+the gap does not chnage smoothly, the White/Hispanic and College/No High
+Schol ratio rise and fall over time, this matters for how the linear
+models in the next section should be read
+
 ## Analysis
 
-- For the data visualization, we utilized linear plots, box plots, and
-  linear models to view the data. Box plots were used for direct
-  comparison between variables. Linear graphs were used to view the
-  ratios between race or education level categories as compared to each
-  other. Linear models were used to easily view the comparison ratios.
-  The linear modeling fits a straight line through the plotted points of
-  the ratios over the years.
+-   For the data visualization, we utilized linear plots, box plots, and
+    linear models to view the data. Box plots were used for direct
+    comparison between variables. Line graphs were used to view the
+    ratios between race an d education level categories as compared to
+    each other. Linear models were used to easily view the comparison
+    ratios. The linear modeling fits a straight line through the plotted
+    points of the ratios over the years.
 
-- The linear analysis is based off of the t-statistic, multiple
-  R-squared, slope, and p-value. The t-statistic is used to view the
-  model in comparison to Ho (where Ho is the null hypothesis, where
-  there is no widening gap between observed variables). Multiple
-  R-squared is used to compare how much of the movement in the graph is
-  due to change over time and how much movement in the graph is due to
-  other variables. The polarity of the slope is used to see if the gap
-  is widening or closing over time. Finally, the p-value is used to
-  narrow down the data as random chance or as real world change.
-  Generally, a p-value under 0.05 is accepted.
+### Model and Hypothesis
+
+-   For each ratio we fitted a simple linear regression of the ratio on
+    year, ratio = $$\beta_0 + \beta_1 *year + error$$ . We fit 15 models
+    : net worth, assets and liabilities ratio for White versus Black,
+    Hispanic, and Other Households, and net worth and asset ratios for
+    College Degree households vs No High School, High School and Some
+    College Households. The null hypothesis for each model is
+    $$H_0:\beta_1 = 0$$ (no linear change in the ratio over time),
+    tested against the two sided alteranative that \$\$\$\\beta_1 \$ is
+    not 0
+
+-   The analysis is based off of the t-statistic, multiple R-squared,
+    slope, and p-value of each model. The t-statistic is used to view
+    the model in comparison to Ho (where Ho is the null hypothesis,
+    where there is no widening gap between observed variables). Multiple
+    R-squared is used to compare how much of the movement in the graph
+    is due to change over time and how much movement in the graph is due
+    to other variables. The polarity of the slope is used to see if the
+    gap is widening or closing over time. Finally, the p-value is used
+    to narrow down the data as random chance or as real world change.
+    Generally, a p-value under 0.05 is accepted.
+
+### Results 
+
+| Ratio          | Slope  | t    | R\^2  | p-value |
+|----------------|--------|------|-------|---------|
+| White/Black    | 0.0208 | 7.42 | 0.618 | 1.3e-08 |
+| White/Hispanic | 0.0478 | 4.76 | 0.400 | 3.5e-05 |
+| White/Other    | 0.0139 | 3.58 | 0.274 | 0.0011  |
+
+: Net worth Ratios By Race
+
+| Ratio          | Slope  | t    | R\^2  | p-value |
+|----------------|--------|------|-------|---------|
+| White/Black    | 0.0113 | 4.66 | 0.389 | 4.8e-05 |
+| White/Hispanic | 0.0357 | 5.84 | 0.501 | 1.4e-06 |
+| White/Other    | 0.0115 | 4.23 | 0.344 | 1.7e-04 |
+
+Assets Ratio By Race
+
+| Ratio          | Slope    | t     | R\^2    | p-value |
+|----------------|----------|-------|---------|---------|
+| White/Black    | -0.0178  | -8.20 | 0.664   | 1.5e-09 |
+| White/Hispanic | 0.0017   | 0.62  | 0.011   | 0.54    |
+| White/Other    | -0.00004 | -0.04 | \<0.001 | 0.97    |
+
+: Liabilities Ratios
+
+| Ratio               | Slope  | t     | R\^2  | p-value |
+|---------------------|--------|-------|-------|---------|
+| College/NHS         | 0.2006 | 14.64 | 0.863 | 3.1e-16 |
+| College/HS          | 0.0509 | 9.72  | 0.735 | 2.4e-11 |
+| College/SomeCollege | 0.0378 | 10.31 | 0.758 | 5.3e-12 |
+
+: Net Worth Ratios by Education Level
+
+| Ratio               | Slope  | t     | R\^2  | p-value |
+|---------------------|--------|-------|-------|---------|
+| College/NHS         | 0.1634 | 14.31 | 0.858 | 5.9e-16 |
+| College/HS          | 0.0436 | 10.63 | 0.769 | 2.4e-12 |
+| College/SomeCollege | 0.0350 | 13.95 | 0.851 | 1.2e-15 |
+
+: Assets Ratios by Education Level
+
+### Racial Gaps
+
+The net worth and asset ratios for all three racial comparisons have
+positive slopes with very small p-values (all p \< 0.002), so we reject
+$$H_0$$ for each. The fitted White/Black net worth ratio rose from about
+3.6 to 4.4, the White/Hispanic ratio from about 4.0 to 5.8 and the
+White/Other ratio from about 1.4 to 1.8. The White/Hispanic net worth
+ratio has the steepest slope of the racial models (0.048 per year) but
+one of the weakest fits (R² = 0.40), because the ratio is far from
+linear: it peaked near 6.8 around 2013, fell sharply, and has risen
+again since. The White/Black net worth ratio has the strongest linear
+fit of the three (R² = 0.62), consistent with its more gradual rise. The
+White/Other ratio is the smallest in every year, although it is still
+above 1.
+
+### Liabilities
+
+The liabilities ratios behave differently. The White/Black liabilities
+ratio has a significantly negative slope (-0.018 per year, p \< 0.001,
+R² = 0.66), meaning that Black households' average liabilities grew
+relative to White households' average liabilities. The White/Hispanic
+and White/Other liabilities ratios show no significant linear trend (p =
+0.54 and p = 0.97), so there is no evidence that relative liabilities
+for those groups changed over time. Because the net worth and asset
+ratios rose while liabilities ratios did not, the widening net worth gap
+is driven mainly by assets rather than by debt. Figure 8 agrees: White
+households have the lowest liabilities-to-assets ratio in every year
+
+### Education Gaps 
+
+The education ratios also show significant positive slopes, with steeper
+slopes and tighter linear fits than the racial ratios (R² between 0.74
+and 0.86, compared with 0.27 to 0.50 for the racial net worth and asset
+ratios). The College/No High School net worth ratio rose by about 2.0
+per decade, from about 4 to 11, and the corresponding asset ratio rose
+by about 1.6 per decade. The College/High School and College/Some
+College ratios rose more slowly, by about 0.5 and 0.4 per decade for net
+worth. The College/High School ratio is a reminder that a straight line
+can overstate recent change: its fitted value reaches about 5.0 by 2025,
+but the observed ratio has been close to 4.6 since about 2008 (Figure
+7).
 
 ## Conclusion
 
-- Using the data from the United States Federal Reserve Survey of
-  Distributional Financial Accounts and Survey of Consumer Finances, we
-  have analyzed the racial and educational wealth gaps over the past two
-  decades.
+-   Using the data from the United States Federal Reserve Survey of
+    Distributional Financial Accounts and Survey of Consumer Finances,
+    we have analyzed the racial and educational wealth gaps over the
+    since 1990.
 
-  By using linear regression to compare the ratio between the control
-  variable (White households or College level educaiton) and the
-  compared variable, we can view the trends over time. Overall, most of
-  the linear models reveal a statistically significant widening in the
-  wealth gap for both racial and educational levels. The net worth and
-  assets of both racial comparison and educational comparison steadily
-  rose along the observed years. Although, the racial liabilities linear
-  modeling shows the opposite trend. With a negative slope, the ratio of
-  white/black household liabilities shows that White households are
-  taking on more debt when compared to Black households, which is what
-  leads to a smaller ratio over time. This, however, does not disprove
-  the widening wealth gap, as the assets still show a positive slope.
-  Which shows that overall, White households still make more money, even
-  if they have recently been taking on more debt.
+    By using linear regression to compare the ratio between the control
+    variable (White households or College level education) and the
+    compared variable, we can view the trends over time. Overall, most
+    of the linear models reveal a statistically significant widening in
+    the wealth gap for both racial and educational levels. The ratios of
+    both racial comparison and educational comparison steadily rose
+    along the observed years. Although, the racial liabilities linear
+    modeling shows the opposite trend. With a negative slope, the ratio
+    of white/black household liabilities shows that Black households are
+    taking on more debt when compared to White households, which is what
+    leads to a smaller ratio over time. This, however, does not disprove
+    the widening wealth gap, as the assets still show a positive slope.
+    Which shows that overall, White households hold more assets and net
+    worth.
+
+-   By 2025, White households' average net worth was about 4.4 times
+    than that of Black households, 5.5 times than that of Hispanic
+    households, and 1.7 times than that of Other households, while
+    College Degree households held about 11.5 times the net worth of
+    households without a high school diploma, the largest and
+    fastest-growing gap in the data. Every net worth and asset ratio
+    increased significantly (all p \< 0.002), while the White/Hispanic
+    and White/Other liabilities ratios showed no significant trend, so
+    the widening gap appears to be driven mainly by assets rather than
+    liabilities. These results have limits. The White/Hispanic and
+    College/No High School ratios rose and fell over the period rather
+    than increasing steadily, so their linear slopes describe overall
+    direction, not the path taken. The annual data are likely
+    autocorrelated, so the p-values should be read as descriptive
+    evidence of a trend. The values are nominal group averages, and the
+    race and education datasets are separate summaries that do not link
+    a household's race, education, and wealth. We therefore cannot
+    conclude that education explains the racial wealth gap.
 
 ## Summary of Individual Contributions
 
 Siya: Created the files and work flow of the project, initial data
 cleaning, created data visualization functions and applied them, also
-worked on the final report and readme.txt
+worked on the final report and readme.txt. Figured out the issue in the
+data, and re-calculated the net worth as the aggregated average annual
+household income, visualized the same. Wrote function to calculate
+ratios, applied it to net worth, education and liabilities/assets,
+visualized the same Wrote parts of Abstract, Intro, Analysis and
+Conclusion
 
 Diego:
 
-- Contributed code to:
+-   Contributed code to:
 
-  - 03_funct_Processing.R
+    -   03_funct_Processing.R
 
-  - 21_Data_Processing.Rmd
+    -   21_Data_Processing.Rmd
 
-  - 04_FinalReport.Rmd\*
+    -   04_FinalReport.Rmd\*
 
-- Wrote Data portion of the final report
+-   Wrote Data portion of the final report
 
-- Wrote parts of the Abstract, Introduction, and Executive Summary
+-   Wrote parts of the Abstract, Introduction, and Executive Summary
 
 Mateo: - Created boxplots and linear modeling functions
 
-- Applied linear regression models and interpreted the data
+-   Applied linear regression models and interpreted the data
 
-- Wrote Analysis, Conclusion, and parts of the Excecutive Summary on the
-  final report
+-   Wrote Analysis, Conclusion, and parts of the Excecutive Summary on
+    the final report
 
 GitHub Repository Link:
 <https://github.com/siyakatudia/STAT107_Group_04_Final_Project>
